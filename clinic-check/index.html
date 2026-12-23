@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>בדיקת מרפאה | MALI Media & Digital</title>
+<meta name="description" content="בדיקה חינמית של 3 דקות לתוכן של מרפאות שיניים ואסתטיקה: ציון מ־100 ו־3 המלצות, כולל כללי משרד הבריאות ו־Meta.">
+<meta property="og:title" content="בדיקת מרפאה: כמה התוכן שלך באמת עובד?">
+<meta property="og:description" content="3 דקות, ציון מ־100 ו־3 המלצות שאפשר ליישם מחר בבוקר.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mali-abitbul.com/clinic-check/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#49144F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --plum:#49144F; --plum-deep:#2E0A33; --plum-soft:#F4ECF5; --mag:#D82878; --mag-soft:#FCE6F0;
+  --ink:#1B0F1D; --muted:#6B5A6E; --line:#E7DCE9; --paper:#FFFFFF; --bg:#FBF8FB;
+  --good:#1F8A5B; --warn:#C77A00; --bad:#C2263B;
+  --font:'Assistant','Segoe UI',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 60px}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0;color:var(--plum)}
+p{margin:0}
+button,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand img{height:44px;width:auto}
+.pill{font-size:13px;font-weight:700;color:var(--plum);background:var(--plum-soft);padding:6px 12px;border-radius:30px;white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;margin-top:24px}
+.eyebrow{font-weight:800;color:var(--mag);font-size:15px;letter-spacing:1px}
+.hero h1{font-size:clamp(38px,7vw,60px);margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--mag)}
+.lead{font-size:20px;color:var(--muted);margin-top:14px;max-width:36ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{font-size:14px;font-weight:700;color:var(--plum);background:var(--paper);border:1.5px solid var(--line);padding:6px 12px;border-radius:30px}
+.cta{appearance:none;border:0;cursor:pointer;background:var(--mag);color:#fff;font-weight:800;font-size:20px;padding:16px 28px;border-radius:16px;box-shadow:0 12px 28px rgba(216,40,120,.3);display:inline-flex;align-items:center;gap:10px;margin-top:24px;text-decoration:none;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta{white-space:nowrap}
+.cta svg{width:22px;height:22px;flex:none}
+.cta.ghost{background:var(--paper);color:var(--plum);border:2px solid var(--line);box-shadow:none}
+.stage{position:relative;aspect-ratio:4/5}
+.arch{position:absolute;inset:6% 8% 0 8%;border-radius:200px 200px 26px 26px;background:linear-gradient(170deg,var(--plum) 0%,#6D2276 60%,var(--mag) 140%);box-shadow:0 30px 60px rgba(73,20,79,.25)}
+.photo{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:95%;width:auto;z-index:2;filter:drop-shadow(0 18px 30px rgba(46,10,51,.35))}
+.chip{position:absolute;z-index:3;background:var(--paper);border-radius:14px;padding:10px 14px;font-weight:800;font-size:15px;color:var(--plum);box-shadow:0 14px 30px rgba(46,10,51,.18);white-space:nowrap}
+.chip small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.chip.c1{top:12%;right:-4%}
+.chip.c2{bottom:10%;left:-6%}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.how div{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.how b{display:block;color:var(--mag);font-size:14px}
+.how strong{display:block;color:var(--plum);font-size:19px;margin-top:2px}
+.how p{color:var(--muted);font-size:15px;margin-top:4px}
+
+/* interview */
+.progress .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted);margin-top:22px}
+.track{height:10px;background:var(--plum-soft);border-radius:10px;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(270deg,var(--mag),var(--plum));border-radius:10px;transition:width .5s cubic-bezier(.2,.8,.2,1);margin-right:0}
+.card{background:var(--paper);border-radius:28px;padding:28px 24px;margin-top:20px;box-shadow:0 18px 50px rgba(73,20,79,.08)}
+.step-k{font-weight:800;color:var(--mag);font-size:14px;letter-spacing:1px}
+.card h2{font-size:clamp(28px,5vw,36px);margin-top:6px}
+.hint{color:var(--muted);margin-top:6px}
+.q{margin-top:26px}
+.ql{display:block;font-weight:800;color:var(--plum);font-size:19px}
+.sub{font-size:14px;color:var(--muted);font-weight:600;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips button{appearance:none;cursor:pointer;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-size:17px;font-weight:600;padding:11px 16px;border-radius:14px;min-height:48px;transition:all .15s;text-align:right}
+.chips button:hover{border-color:var(--plum)}
+.chips button[aria-pressed="true"]{border-color:var(--mag);background:var(--mag-soft);color:var(--plum);font-weight:800}
+.field{margin-top:18px}
+.field label{display:block;font-weight:800;color:var(--plum);font-size:17px}
+.field input[type=text],.field input[type=tel],.field input[type=email]{width:100%;margin-top:8px;font-size:18px;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+.field input:focus{border-color:var(--plum);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:15px;color:var(--muted)}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--mag);flex:none}
+.err{color:var(--bad);font-weight:700;font-size:15px;margin-top:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.back{appearance:none;border:0;background:none;color:var(--muted);font-weight:700;font-size:17px;cursor:pointer;padding:10px}
+.nav .cta{margin-top:0}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+body{overflow-x:hidden}
+.small{font-size:14px;color:var(--muted)}
+.small a{color:var(--plum)}
+
+/* result */
+.score-wrap{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.ring{width:170px;height:170px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:52px;font-weight:800;color:var(--plum);line-height:1}
+.ring .num span{font-size:14px;font-weight:700;color:var(--muted)}
+.verdict{font-size:clamp(24px,4.4vw,32px)}
+.areas{margin-top:26px;display:grid;gap:14px}
+.area .row{display:flex;justify-content:space-between;font-weight:800;color:var(--plum)}
+.area .row span{color:var(--muted);font-weight:700}
+.bar{height:12px;background:var(--plum-soft);border-radius:10px;margin-top:6px;overflow:hidden;display:flex;justify-content:flex-start}
+.bar i{display:block;height:100%;border-radius:10px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tips{margin-top:8px;display:grid;gap:14px;counter-reset:t}
+.tip{border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 18px 18px;position:relative}
+.tip .tag{display:inline-block;font-size:13px;font-weight:800;color:var(--mag);background:var(--mag-soft);border-radius:20px;padding:3px 10px}
+.tip h3{font-size:21px;margin-top:8px}
+.tip p{color:var(--ink);margin-top:6px}
+.tip .src{font-size:13px;color:var(--muted);margin-top:8px}
+.tip .src a{color:var(--plum)}
+.next{background:linear-gradient(160deg,var(--plum),var(--plum-deep));color:#fff;border-radius:28px;padding:28px 24px;margin-top:20px}
+.next h2{color:#fff}
+.next p{color:#EBDDEE;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.demo{background:var(--mag-soft);color:var(--plum);font-weight:700;font-size:14px;border-radius:12px;padding:10px 14px;margin-top:16px}
+footer{text-align:center;margin-top:34px}
+
+@media (max-width:680px){
+  .hero{grid-template-columns:1fr}
+  .stage{max-width:320px;margin:0 auto;width:100%}
+  .how{grid-template-columns:1fr}
+  .score-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.lead,.meta,.cta-main{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+  .lead{animation-delay:.1s}.meta{animation-delay:.2s}.cta-main{animation-delay:.3s}
+  .chip{animation:pop .6s 1s cubic-bezier(.2,1.4,.4,1) both}
+  .card,.next{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media print{.nav,.actions,.brand .pill,footer{display:none}.card,.next{box-shadow:none;border:1px solid #ddd}.next{background:#fff;color:#000}.next h2{color:var(--plum)}.next p{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <img src="assets/logo.png" alt="MALI Media & Digital">
+    <span class="pill">למרפאות שיניים ואסתטיקה</span>
+  </header>
+
+  <!-- HERO -->
+  <section id="intro">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">בדיקת מרפאה · חינם</div>
+        <h1>כמה התוכן של המרפאה שלך <em>באמת</em> עובד?</h1>
+        <p class="lead">3 דקות של שאלות, ציון מ־100 ו־3 המלצות שאפשר ליישם מחר בבוקר. כולל בדיקה מול כללי הפרסום של משרד הבריאות ושל Meta.</p>
+        <div class="meta"><span>3 דקות</span><span>ציון מ־100</span><span>בלי עלות</span></div>
+        <button class="cta cta-main" id="start" type="button">להתחיל את הבדיקה
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="arch"></div>
+        <picture><source srcset="assets/mali.webp" type="image/webp"><img class="photo" src="assets/mali.png" alt=""></picture>
+        <div class="chip c1">ציון מ־100<small>ב־4 תחומים</small></div>
+        <div class="chip c2">3 המלצות<small>מותאמות למרפאה שלך</small></div>
+      </div>
+    </div>
+    <div class="how">
+      <div><b>1</b><strong>עונות על 13 שאלות</strong><p>על הסרטונים, הצילום, המודעות ומאיפה מגיעים מטופלים.</p></div>
+      <div><b>2</b><strong>מקבלות ציון</strong><p>כמות, הוקים ועריכה, עמידה בכללים, הנעה לפעולה.</p></div>
+      <div><b>3</b><strong>יודעות מה לתקן</strong><p>3 המלצות לפי סדר החשיבות, למרפאה שלך.</p></div>
+    </div>
+  </section>
+
+  <!-- INTERVIEW -->
+  <section id="quiz" hidden>
+    <div class="progress"><div class="lbl"><span id="stepName"></span><span id="stepNum"></span></div><div class="track"><i id="bar"></i></div></div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden></section>
+
+  <footer class="small">MALI Media &amp; Digital · <a href="privacy.html">מדיניות פרטיות</a></footer>
+</div>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  // כתובת ה־Web App של Apps Script (ראו apps-script/Code.gs). כל עוד ריק, הבדיקה עובדת אבל הליד לא נשמר.
+  sheetUrl: "",
+  sheetToken: "pAC-d70BGNoW16aAOLS9Bb9sqcEQZdj5",
+  whatsapp: "972532320777",
+  goatcounter: "https://mali-abitbul.goatcounter.com/count"
+};
+const PREVIEW = new URLSearchParams(location.search).has("preview");
+const KEY = "mali-clinic-check-v1";
+
+/* ================= QUESTIONS =================
+   Each option: [label, points]. Each question: area, max points, and a tip when the answer is not the best one.
+   Areas: A כמות ועקביות · B הוקים ועריכה · C עמידה בכללים · D הנעה לפעולה ומודעות (25 points each). */
+const AREAS = {A:"כמות ועקביות", B:"הוקים ועריכה", C:"עמידה בכללי הפרסום", D:"הנעה לפעולה ומודעות"};
+const MOH = "https://www.gov.il/BlobFolder/policy/dent-184399522/he/files_regulation_dental_health_dent_184399522.pdf";
+const META = "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness";
+
+const TYPES = [["dental","מרפאת שיניים"],["doctor","רופא/ה לאסתטיקה (בוטוקס, פילרים)"],["cosmetic","קוסמטיקה וטיפולי פנים"],["body","הסרת שיער ועיצוב גוף"],["other","תחום אחר"]];
+
+const Q = {
+  videos:{area:"A", text:"כמה סרטונים המרפאה מעלה בחודש?", opts:[["אף אחד",0],["1-3",4],["4-8",8],["9 ומעלה",10]],
+    tip:{h:"יום צילום אחד יכול להחזיק חודשים", p:"במקום לצלם כל שבוע, מרכזים יום צילום אחד. מכינים מראש רשימה של שאלות שמטופלים שואלים בקבלה ובטלפון, והרופא/ה עונה על כל שאלה בקצרה מול המצלמה. כל תשובה היא סרטון נפרד."}},
+  shooter:{area:"A", text:"מי מצלם את התוכן?", opts:[["אף אחד, כמעט לא מצלמים",0],["אני, בטלפון, כשיש רגע",4],["צלם מדי פעם",6],["ספק קבוע עם תוכנית",8]],
+    tip:{h:"צילום בלי תוכנית נגמר בתיקייה מלאה ובפיד ריק", p:"לפני כל צילום כותבים רשימה: מה צריך לצלם, מה כל סרטון אומר במשפט אחד, ואיך הוא נגמר. כך כל דקה של צילום הופכת לפוסט, ולא לחומר שנשאר בטלפון."}},
+  regular:{area:"A", text:"כמה קבוע הפרסום?", opts:[["כל שבוע, בימים קבועים",7],["כשיש זמן",3],["כמעט לא מפרסמים",0]],
+    tip:{h:"שני ימים קבועים בשבוע", p:"בחרי שני ימים קבועים לפרסום ותזמני מראש חודש שלם. מטופלים שעוקבים רואים מרפאה פעילה, וקל יותר לראות מה עובד כשיש קצב קבוע."}},
+  hook:{area:"B", text:"מה קורה ב־3 השניות הראשונות של הסרטונים?", opts:[["משפט שעוצר את הגלילה",10],["לפעמים, תלוי בסרטון",5],["לוגו, שם המרפאה או \"היי לכולם\"",0],["לא בדקתי",2]],
+    tip:{h:"המשפט הראשון קובע אם יצפו", p:() => `פתחי בשאלה שמטופלים שואלים את עצמם, למשל ${state.a.type === "dental" ? "\"כואב לעשות שתל?\" או \"כמה זמן לוקח יישור שיניים?\"" : state.a.type === "doctor" ? "\"כמה זמן מחזיק בוטוקס?\" או \"רואים שעשיתי פילר?\"" : "\"כמה טיפולים צריך עד שרואים תוצאה?\" או \"זה כואב?\""}. את הלוגו ואת שם המרפאה שמים בסוף, לא בהתחלה.`}},
+  captions:{area:"B", text:"יש כתוביות על הסרטונים?", opts:[["תמיד",7],["לפעמים",3],["לא",0]],
+    tip:{h:"כתוביות על כל סרטון", p:"הרבה צופים גוללים בלי סאונד. כתוביות גדולות וברורות, עם מילת המפתח מודגשת, שומרות את מי שלא מדליק סאונד."}},
+  face:{area:"B", text:"מי מופיע מול המצלמה?", opts:[["הרופא/ה או בעלת המרפאה",8],["אנשי הצוות",6],["רק טיפולים ותוצאות, בלי פנים",3],["אף אחד, רק גרפיקה",0]],
+    tip:{h:"מטופלים בוחרים אדם, לא מכשיר", p:"הסרטונים שבונים אמון הם אלה שבהם הרופא/ה מדבר/ת ישירות למצלמה ומסביר/ה. גם 30 שניות של הסבר רגוע שוות יותר מעוד צילום של מכשיר."}},
+  cta:{area:"D", text:"איך נגמרים הסרטונים והפוסטים?", opts:[["בפעולה אחת ברורה (וואטסאפ, קביעת תור)",10],["לפעמים יש הנעה לפעולה",5],["בלי הנעה לפעולה",0]],
+    tip:{h:"פעולה אחת בסוף כל סרטון", p:"כל סרטון נגמר בבקשה אחת: \"שלחי לנו וואטסאפ\" או \"קבעי ייעוץ בקישור\". כשיש שלוש אפשרויות, הרבה צופים לא בוחרים אף אחת."}},
+  ads:{area:"D", text:"יש קמפיין ממומן ב־Meta?", opts:[["כן, מנוהל באופן מקצועי",8],["אני מריצה לבד",6],["רק לוחצת \"קדם\" על פוסטים",3],["לא",2]],
+    tip:{h:"מכפתור \"קדם\" לקמפיין עם מטרה", p:"כפתור \"קדם\" מתאים לחשיפה, אבל לתורים צריך קמפיין במנהל המודעות עם מטרה של הודעות או לידים, וסרטון שנבחר כי הוא כבר עבד אורגנית."}},
+  source:{area:"D", text:"מאיפה מגיעים רוב המטופלים החדשים?", opts:[["אינסטגרם ופייסבוק",7],["גוגל",5],["המלצות מפה לאוזן",3],["לא יודעת",0]],
+    tip:{h:"לדעת מאיפה הם באים", p:"שאלי כל מטופל חדש \"איך שמעת עלינו?\" ורשמי בגיליון אחד. בלי זה אי אפשר לדעת איזה תוכן ואיזו מודעה באמת מביאים תורים."}}
+};
+
+/* Rules questions depend on the clinic type */
+const RULES = {
+  dental:[
+    {id:"r1", text:"יש בפוסטים מילים כמו \"הכי טוב\", \"מוביל\" או \"הטכנולוגיה המתקדמת ביותר\"?", opts:[["לא",9],["לפעמים",4],["כן",0],["לא בטוחה",3]],
+      tip:{h:"בלי \"הכי\" ובלי השוואות", p:"נייר העמדה של משרד הבריאות קובע שפרסומת ברפואת שיניים לא תשתמש במונחים סופרלטיביים או השוואתיים על איכות השירות, הציוד, הטכנולוגיה או הצוות. במקום \"הכי מתקדם\", תארי בעובדות מה המטופל מקבל.", src:MOH, srcName:"נייר העמדה של משרד הבריאות"}},
+    {id:"r2", text:"יש בפוסטים מבצעים, הנחות או הטבות על טיפולים?", opts:[["לא",8],["לפעמים",3],["כן",0],["לא בטוחה",2]],
+      tip:{h:"לבדוק כל מבצע לפני שמפרסמים", p:"תקנות רופאי השיניים (פרסומת אסורה) מגבילות את מה שמותר לפרסם, ונייר העמדה אוסר מסרים לשידול מטופלים לטיפול. לפני כל פוסט של מבצע או הטבה, כדאי לבדוק את הנוסח המעודכן של התקנות.", src:MOH, srcName:"נייר העמדה של משרד הבריאות"}},
+    {id:"r3", text:"יש מסרים שמפחידים, כמו \"אם לא תטפלי עכשיו, תאבדי את השן\"?", opts:[["לא",8],["לפעמים",3],["כן",0],["לא בטוחה",2]],
+      tip:{h:"להסביר בלי להפחיד", p:"נייר העמדה אוסר פרסומת שמעוררת פחד, דאגה או מצוקה מיותרת, או שיוצרת ציפיות לא מציאותיות. מסבירים מה הטיפול עושה, ומציגים יתרונות וחסרונות באופן מאוזן.", src:MOH, srcName:"נייר העמדה של משרד הבריאות"}}
+  ],
+  aesthetic:[
+    {id:"r1", text:"מודעה של המרפאה נדחתה, או שחשבון המודעות נחסם?", opts:[["אף פעם",9],["פעם אחת",4],["כמה פעמים",0],["לא מריצה מודעות",6]],
+      tip:{h:"מודעה שנדחתה היא בדרך כלל עניין של ניסוח", p:"Meta אוסרת מודעות שגורמות לאנשים להרגיש רע עם המראה שלהם או מציגות מראה \"מושלם\". מנסחים מה הטיפול נותן, ולא מה לא בסדר במי שצופה.", src:META, srcName:"מדיניות Health and Wellness של Meta"}},
+    {id:"r2", text:"יש מסרים שמדברים על פגמים, כמו \"נמאס לך מהקמטים?\"", opts:[["לא",8],["לפעמים",3],["כן",0],["לא בטוחה",2]],
+      tip:{h:"לדבר על התוצאה, לא על הפגם", p:"לפי Meta, מודעה לטיפול קוסמטי לא תרמוז או תנסה לייצר תפיסה עצמית שלילית. \"נמאס לך מ...\" מסכן את המודעה. \"ככה נראה הטיפול מקרוב\" עובר.", src:META, srcName:"מדיניות Health and Wellness של Meta"}},
+    {id:"r3", text:"המודעות מטורגטות לגיל 18 ומעלה?", opts:[["כן",8],["לא",0],["לא יודעת",2],["לא מריצה מודעות",6]],
+      tip:{h:"גיל 18 ומעלה בכל מודעה לטיפול", p:"Meta דורשת שמודעות לטיפולים קוסמטיים יופנו לאנשים בני 18 ומעלה. זו הגדרה אחת בקהל, וכדאי לוודא שהיא קיימת בכל קמפיין.", src:META, srcName:"מדיניות Health and Wellness של Meta"}}
+  ]
+};
+
+/* Steps */
+function steps(){
+  const t = state.a.type, rules = RULES[t === "dental" ? "dental" : "aesthetic"];
+  return [
+    {name:"המרפאה", title:"נתחיל מהמרפאה", hint:"כדי שההמלצות יתאימו לתחום שלך.", qs:["type","ig"]},
+    {name:"כמות ועקביות", title:"כמה תוכן יוצא החוצה?", hint:"בלי שיפוט, רק מה שקורה היום.", qs:["videos","shooter","regular"]},
+    {name:"הוקים ועריכה", title:"איך הסרטונים נראים?", hint:"חשבי על 5 הסרטונים האחרונים.", qs:["hook","captions","face"]},
+    {name:"כללי הפרסום", title: t === "dental" ? "כללי משרד הבריאות" : "כללי הפרסום של Meta", hint:"החלק שהכי מעט מרפאות בודקות.", qs: rules.map(r=>r.id)},
+    {name:"הנעה ותוצאות", title:"מהסרטון לתור", hint:"מה קורה אחרי שצפו.", qs:["cta","ads","source"]},
+    {name:"לאן לשלוח", title:"הציון שלך מוכן", hint:"לאן לשלוח לך את הסיכום?", qs:["lead"]}
+  ];
+}
+function qdef(id){
+  if(Q[id]) return Q[id];
+  const rules = RULES[state.a.type === "dental" ? "dental" : "aesthetic"];
+  const r = rules.find(x=>x.id===id); return r ? {area:"C", ...r} : null;
+}
+
+/* ================= STATE ================= */
+let state = {step:0, a:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||"null"); if(s && s.a) state = s; }catch(e){}
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function track(ev){ try{ if(CONFIG.goatcounter && !PREVIEW && navigator.sendBeacon) navigator.sendBeacon(CONFIG.goatcounter+"?p="+encodeURIComponent("/clinic-check/"+ev)+"&t="+encodeURIComponent(ev)+"&e=true&rnd="+Math.random().toString(36).slice(2)); }catch(e){} }
+
+/* ================= RENDER INTERVIEW ================= */
+function show(id){ for(const s of ["intro","quiz","result"]) $("#"+s).hidden = s !== id; window.scrollTo({top:0, behavior:"smooth"}); }
+
+function chipsHtml(id, opts){
+  return `<div class="chips" role="group" aria-labelledby="l-${id}">` + opts.map((o,i)=>
+    `<button type="button" data-q="${id}" data-i="${i}" aria-pressed="${(id === "type" ? state.a.typeI : state.a[id]) === i}">${esc(o[0])}</button>`).join("") + `</div>`;
+}
+
+function renderStep(){
+  const S = steps(), st = S[state.step];
+  $("#stepName").textContent = st.name;
+  $("#stepNum").textContent = `שלב ${state.step+1} מתוך ${S.length}`;
+  $("#bar").style.width = ((state.step) / (S.length-1) * 100) + "%";
+  let h = `<div class="step-k">שלב ${state.step+1}</div><h2>${esc(st.title)}</h2><p class="hint">${esc(st.hint)}</p>`;
+  for(const id of st.qs){
+    if(id === "type"){
+      h += `<div class="q"><span class="ql" id="l-type">סוג המרפאה</span>` + chipsHtml("type", TYPES.map(t=>[t[1]])) + `</div>`;
+    } else if(id === "ig"){
+      h += `<div class="field"><label for="ig">שם המשתמש באינסטגרם <span class="sub">(לא חובה)</span></label><input id="ig" type="text" dir="ltr" placeholder="@clinic" value="${esc(state.a.ig||"")}" autocomplete="off"></div>`;
+    } else if(id === "lead"){
+      h += `<div class="field"><label for="name">שם פרטי</label><input id="name" type="text" autocomplete="given-name" value="${esc(state.a.name||"")}"></div>
+        <div class="field"><label for="clinic">שם המרפאה</label><input id="clinic" type="text" autocomplete="organization" value="${esc(state.a.clinic||"")}"></div>
+        <div class="field"><label for="phone">וואטסאפ</label><input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="050-0000000" value="${esc(state.a.phone||"")}"></div>
+        <div class="field"><label for="email">אימייל <span class="sub">(לא חובה)</span></label><input id="email" type="email" dir="ltr" autocomplete="email" value="${esc(state.a.email||"")}"></div>
+        <input class="trap" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check"><input id="consent" type="checkbox" ${state.a.consent?"checked":""}><span>אשמח לקבל ממלי טיפים, כלים והצעות בוואטסאפ ובאימייל. אפשר להסיר בכל עת.</span></label>
+        <p class="small" style="margin-top:12px">הפרטים נשמרים רק אצל מלי ולא מועברים לאף גורם. <a href="privacy.html">מדיניות פרטיות</a></p>`;
+    } else {
+      const q = qdef(id);
+      h += `<div class="q"><span class="ql" id="l-${id}">${esc(q.text)}</span>` + chipsHtml(id, q.opts) + `</div>`;
+    }
+  }
+  h += `<p class="err" id="err" hidden></p><div class="nav">
+    <button class="back" type="button" id="back" ${state.step===0 ? 'style="visibility:hidden" tabindex="-1"' : ""}>→ חזרה</button>
+    <button class="cta" type="button" id="next">${state.step===S.length-1 ? "לראות את הציון" : "המשך"}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div>`;
+  $("#card").innerHTML = h;
+  $("#card").style.animation = "none"; $("#card").offsetHeight; $("#card").style.animation = "";
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".chips button");
+  if(b){
+    const id = b.dataset.q, i = +b.dataset.i;
+    if(id === "type"){ const old = state.a.type; state.a.type = TYPES[i][0]; state.a.typeI = i;
+      if(old && (old==="dental") !== (state.a.type==="dental")){ delete state.a.r1; delete state.a.r2; delete state.a.r3; } }
+    else state.a[id] = i;
+    save();
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const err = $("#err"); if(err) err.hidden = true;
+    return;
+  }
+  if(e.target.closest("#start")){ show("quiz"); if(state.step > 5) state.step = 0; renderStep(); track("start"); return; }
+  if(e.target.closest("#back")){ if(state.step>0){ readFields(); state.step--; save(); renderStep(); } return; }
+  if(e.target.closest("#next")){ next(); return; }
+  if(e.target.closest("#restart")){ state = {step:0, a:{}}; save(); show("intro"); return; }
+  if(e.target.closest("#print")){ window.print(); return; }
+});
+
+function readFields(){
+  for(const f of ["ig","name","clinic","phone","email"]){ const el = $("#"+f); if(el) state.a[f] = el.value.trim(); }
+  const c = $("#consent"); if(c) state.a.consent = c.checked;
+}
+
+function fail(msg){ const e = $("#err"); e.textContent = msg; e.hidden = false; }
+
+async function next(){
+  readFields(); save();
+  const S = steps(), st = S[state.step];
+  if(!PREVIEW){
+    for(const id of st.qs){
+      if(id === "type" && state.a.typeI === undefined) return fail("בחרי את סוג המרפאה.");
+      if(qdef(id) && state.a[id] === undefined) return fail("חסרה תשובה לאחת השאלות.");
+    }
+    if(st.qs.includes("lead")){
+      if(!state.a.name) return fail("מה השם הפרטי שלך?");
+      const ph = (state.a.phone||"").replace(/[^\d+]/g,"");
+      if(!/^(\+?972|0)5\d{8}$/.test(ph)) return fail("מספר הוואטסאפ לא נראה תקין. למשל 050-1234567.");
+      if(state.a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.a.email)) return fail("האימייל לא נראה תקין.");
+    }
+  }
+  if(state.step < S.length-1){ state.step++; save(); renderStep(); track("step-"+state.step); return; }
+  const r = score();
+  state.step = 99; save();
+  renderResult(r);
+  sendLead(r);
+}
+
+/* ================= SCORE ================= */
+function score(){
+  const S = steps(), got = {A:0,B:0,C:0,D:0}, max = {A:0,B:0,C:0,D:0}, lost = [];
+  for(const st of S) for(const id of st.qs){
+    const q = qdef(id); if(!q) continue;
+    const best = Math.max(...q.opts.map(o=>o[1]));
+    const i = state.a[id], pts = i === undefined ? 0 : q.opts[i][1];
+    got[q.area] += pts; max[q.area] += best;
+    if(pts < best) lost.push({id, area:q.area, gap:best-pts, tip:q.tip, ans: i === undefined ? "" : q.opts[i][0]});
+  }
+  const areas = {}; let total = 0;
+  for(const k of Object.keys(got)){ areas[k] = Math.round(got[k] / max[k] * 25); total += areas[k]; }
+  // top 3 tips: biggest gap first; one per area before a second from the same area
+  lost.sort((a,b) => b.gap - a.gap);
+  const tips = [], used = new Set();
+  for(const l of lost) if(tips.length < 3 && !used.has(l.area)){ tips.push(l); used.add(l.area); }
+  for(const l of lost) if(tips.length < 3 && !tips.includes(l)) tips.push(l);
+  return {total, areas, tips};
+}
+
+function verdict(t){
+  if(t >= 70) return ["המרפאה שלך כבר עובדת נכון", "יש בסיס חזק. ההמלצות כאן הן מה שיכול להפוך תוכן טוב לתורים."];
+  if(t >= 40) return ["בסיס טוב, חסרים כמה חלקים", "חלק מהדברים כבר עובדים. שלושת התיקונים כאן הם מה שהכי ישפיע."];
+  return ["יש פה הרבה פוטנציאל שלא מנוצל", "זה המקום הכי טוב להתחיל בו: כל תיקון קטן ייראה מהר."];
+}
+const colorFor = v => v >= 18 ? "var(--good)" : v >= 10 ? "var(--warn)" : "var(--bad)";
+
+/* ================= RESULT ================= */
+function renderResult(r){
+  const [v1, v2] = verdict(r.total), C = 2*Math.PI*70;
+  const typeName = TYPES[state.a.typeI ?? 4][1];
+  const wa = `https://wa.me/${CONFIG.whatsapp}?text=` + encodeURIComponent(`היי מלי, עשיתי את בדיקת המרפאה${state.a.clinic ? " ל" + state.a.clinic : ""} וקיבלתי ${r.total}/100. אשמח לשיחה של 15 דקות.`);
+  let h = `<div class="card">
+    <div class="step-k">הציון של ${esc(state.a.clinic || state.a.name || "המרפאה")}</div>
+    <div class="score-wrap" style="margin-top:12px">
+      <div class="ring" role="img" aria-label="ציון ${r.total} מתוך 100">
+        <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="#F4ECF5" stroke-width="14"/>
+        <circle id="arc" cx="80" cy="80" r="70" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#49144F"/><stop offset="1" stop-color="#D82878"/></linearGradient></defs></svg>
+        <div class="num"><b id="scoreNum">0</b><span>מתוך 100</span></div>
+      </div>
+      <div><h2 class="verdict">${v1}</h2><p class="hint">${v2}</p><p class="small" style="margin-top:6px">${esc(typeName)}</p></div>
+    </div>
+    <div class="areas">` + Object.keys(AREAS).map(k => `
+      <div class="area"><div class="row">${AREAS[k]}<span>${r.areas[k]}/25</span></div>
+      <div class="bar"><i data-w="${r.areas[k]/25*100}" style="background:${colorFor(r.areas[k])}"></i></div></div>`).join("") + `
+    </div></div>
+  <div class="card"><div class="step-k">3 הדברים שהכי כדאי לתקן</div><h2>מה לעשות מחר בבוקר</h2>
+    <div class="tips" style="margin-top:16px">` + (r.tips.length ? r.tips.map((t,i) => `
+      <div class="tip"><span class="tag">${i+1} · ${AREAS[t.area]}</span><h3>${esc(t.tip.h)}</h3><p>${esc(typeof t.tip.p === "function" ? t.tip.p() : t.tip.p)}</p>
+      ${t.tip.src ? `<p class="src">מקור: <a href="${t.tip.src}" target="_blank" rel="noopener">${esc(t.tip.srcName)}</a></p>` : ""}</div>`).join("")
+      : `<div class="tip"><h3>אין מה לתקן כרגע</h3><p>ענית על הכול בצורה הטובה ביותר. השלב הבא הוא להגדיל: יותר ימי צילום, יותר מודעות על מה שכבר עובד.</p></div>`) + `
+    </div></div>
+  <div class="next"><h2>רוצה שנעבור על זה יחד?</h2>
+    <p>בשיחה של 15 דקות בוואטסאפ נעבור על הציון, על הפיד של המרפאה, ונבנה תוכנית ליום צילום אחד שמספיק לחודש של תוכן. בלי התחייבות.</p>
+    <div class="actions" style="margin-top:18px">
+      <a class="cta" href="${wa}" target="_blank" rel="noopener" id="waBtn">לקבוע שיחה בוואטסאפ</a>
+      <button class="cta ghost" type="button" id="print">לשמור כ־PDF</button>
+    </div></div>
+  ${(!CONFIG.sheetUrl || PREVIEW) ? `<p class="demo">${PREVIEW ? "מצב תצוגה: הליד לא נשמר." : "מצב הדגמה: הכלי עדיין לא מחובר לגיליון הלידים, ולכן הפרטים לא נשמרו."}</p>` : ""}
+  <div style="text-align:center;margin-top:18px"><button class="back" type="button" id="restart">לעשות את הבדיקה מחדש</button></div>`;
+  $("#result").innerHTML = h;
+  show("result");
+  $("#waBtn").addEventListener("click", () => track("whatsapp"));
+  requestAnimationFrame(() => setTimeout(() => {
+    $("#arc").style.strokeDashoffset = C * (1 - r.total/100);
+    document.querySelectorAll(".bar i").forEach(i => i.style.width = i.dataset.w + "%");
+    const n = $("#scoreNum"), t0 = performance.now();
+    const tick = now => { const p = Math.min(1, (now - t0) / 1200); n.textContent = Math.round(r.total * (1 - Math.pow(1-p, 3))); if(p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    setTimeout(() => { n.textContent = r.total; }, 1400);
+  }, 80));
+  track("result");
+}
+
+/* ================= LEAD ================= */
+function sendLead(r){
+  if(!CONFIG.sheetUrl || PREVIEW) return;
+  const ans = {};
+  for(const st of steps()) for(const id of st.qs){ const q = qdef(id); if(q && state.a[id] !== undefined) ans[q.text] = q.opts[state.a[id]][0]; }
+  const body = {token:CONFIG.sheetToken, website:($("#website")||{}).value || "",
+    name:state.a.name, clinic:state.a.clinic, phone:state.a.phone, email:state.a.email||"", consent:!!state.a.consent,
+    type:TYPES[state.a.typeI ?? 4][1], ig:state.a.ig||"", score:r.total,
+    aA:r.areas.A, aB:r.areas.B, aC:r.areas.C, aD:r.areas.D,
+    tips:r.tips.map(t=>t.tip.h).join(" | "), answers:Object.entries(ans).map(([k,v])=>k+": "+v).join("\n")};
+  fetch(CONFIG.sheetUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)})
+    .then(() => track("lead")).catch(() => {});
+}
+
+/* resume */
+if(state.step === 99){ const r = score(); renderResult(r); }
+try{ if(CONFIG.goatcounter && !PREVIEW && navigator.sendBeacon) navigator.sendBeacon(CONFIG.goatcounter+"?p="+encodeURIComponent("/clinic-check")+"&t="+encodeURIComponent(document.title)+"&r="+encodeURIComponent(document.referrer||"")+"&rnd="+Math.random().toString(36).slice(2)); }catch(e){}
+</script>
+</body>
+</html>
