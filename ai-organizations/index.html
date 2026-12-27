@@ -79,7 +79,7 @@
   const S = [...document.querySelectorAll("[data-bg]")], R = document.documentElement; let b = "";
   const go = () => { let k = null, m = 1e9; for (const s of S) { const r = s.getBoundingClientRect(), d = Math.max(r.top - innerHeight * .5, innerHeight * .5 - r.bottom, 0); if (d < m) { m = d; k = s; } } if (k && k.dataset.bg !== b) R.style.setProperty("--stage", b = k.dataset.bg); };
   addEventListener("scroll", go, { passive: true }); go();
-  const load = () => import("../assets/js/scene.js").catch(() => {});
+  const load = () => import("../assets/js/scene.js?v=2").catch(() => {});
   document.readyState === "complete" ? setTimeout(load, 60) : addEventListener("load", () => setTimeout(load, 60));
 }
 </script>

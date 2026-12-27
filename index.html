@@ -188,7 +188,7 @@
   addEventListener("scroll", st, { passive: true }); st();
   const ch = document.getElementById("ch");
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) { ch.classList.add("play"); const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); [...ch.children].slice(1).forEach((m, i) => setTimeout(() => m.classList.add("s"), 250 + i * 850)); }, { threshold: .3 }); io.observe(ch); }
-  const load = () => import("./assets/js/scene.js").catch(() => {});
+  const load = () => import("./assets/js/scene.js?v=2").catch(() => {});
   document.readyState === "complete" ? setTimeout(load, 60) : addEventListener("load", () => setTimeout(load, 60));
 }
 </script>

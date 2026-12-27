@@ -1,7 +1,6 @@
 /* מנוע התלת ממד של האתר.
    רעיון אחד: מאות משולשי "פליי" מהלוגו של מלי, שמסתדרים מחדש לצורה של כל שירות.
    כל אלמנט עם data-f בדף הוא עוגן: המשולשים עפים אליו ובונים בו את הצורה. */
-import * as THREE from "./three.module.min.js";
 
 const N = 420, LOOSE = 34, TAU = Math.PI * 2;
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -93,98 +92,137 @@ const SPIN = { funnel: .35, lattice: .3 }, TILT = { wave: .5, stairs: .28, bars:
 /* colours 0..3 by background */
 const PAL = { plum: ["#E42A80", "#C8C9C9", "#FFFFFF", "#8C3A95"], mag: ["#FFFFFF", "#49144F", "#F3C6DB", "#7A1D5E"], deep: ["#E42A80", "#C8C9C9", "#FFFFFF", "#7B2F86"] };
 
-/* ---------- renderer ---------- */
-let R;
-try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { R = null; }
-if (R) run();
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const RGB = Object.fromEntries(Object.entries(PAL).map(([k, v]) => [k, v.map(rgb)]));
+const FOV = 30, D = 14, img = document.querySelector("img.me3");
 
-function run() {
-  const small = innerWidth < 800; let dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75);
+/* ---------- engine 1: WebGL ---------- */
+async function webgl() {
+  const probe = document.createElement("canvas").getContext("webgl2"); if (!probe) return null;
+  probe.getExtension("WEBGL_lose_context")?.loseContext();
+  const THREE = await import("./three.module.min.js");
+  let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return null; }
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
-  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100), D = 14;
-  cam.position.z = D;
-  { // studio reflections in the brand colours
+  const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(FOV, 1, .1, 100); cam.position.z = D;
+  { // studio reflections
     const e = new THREE.Scene(), p = (c, i, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
     e.background = new THREE.Color("#4b4550"); p("#ffffff", 7, 0, 6, 3, 8, 3); p("#ff86bd", 2.6, -6, 0, 3, 3, 7); p("#ffffff", 4, 6, 1, 4, 2, 7); p("#9a8aa6", 2.4, 0, -6, 0, 9, 5);
     const g = new THREE.PMREMGenerator(R); S.environment = g.fromScene(e, .03).texture; g.dispose();
   }
   const key = new THREE.DirectionalLight("#fff", 2.4); key.position.set(3, 5, 8); S.add(key);
   const pink = new THREE.PointLight("#ff9cc8", 26, 30); pink.position.set(-6, -2, 4); S.add(pink);
-
   const tri = new THREE.Shape(); // rounded play triangle, unit size
   { const P = [[-.8, .95], [.95, 0], [-.8, -.95]], q = .16; P.forEach((c, i) => { const a = P[(i + 2) % 3], b = P[(i + 1) % 3], m = (u, v) => [u[0] + (v[0] - u[0]) * q, u[1] + (v[1] - u[1]) * q], s = m(c, a), t = m(c, b); i ? tri.lineTo(...s) : tri.moveTo(...s); tri.quadraticCurveTo(...c, ...t); }); tri.closePath(); }
   const geo = new THREE.ExtrudeGeometry(tri, { depth: .5, bevelEnabled: true, bevelThickness: .14, bevelSize: .1, bevelSegments: 2, curveSegments: 3 }); geo.center();
   const mat = new THREE.MeshStandardMaterial({ metalness: .38, roughness: .24, envMapIntensity: 1.1 });
-  const swarm = new THREE.InstancedMesh(geo, mat, N), loose = new THREE.InstancedMesh(geo, mat, LOOSE);
-  swarm.frustumCulled = loose.frustumCulled = false;
-  const grp = new THREE.Group(), orb = new THREE.Group(); grp.add(swarm); orb.add(loose); S.add(grp, orb);
-
-  const col = Object.fromEntries(Object.entries(PAL).map(([k, v]) => [k, v.map(c => new THREE.Color(c))]));
-  const st = Array.from({ length: N }, () => ({ x: (rnd() - .5) * 6, y: (rnd() - .5) * 5, z: rnd() * 5 - 1, s: 0, r: rnd() * TAU, v: .035 + rnd() * .055, k: rnd() * TAU, col: new THREE.Color("#fff") }));
-  const lo = Array.from({ length: LOOSE }, (_, i) => ({ a: i / LOOSE * TAU, y: (rnd() - .5) * 1.9, q: 1.05 + rnd() * .45, s: .03 + rnd() * .055, w: .1 + rnd() * .12, k: rnd() * TAU }));
-  for (let i = 0; i < LOOSE; i++) loose.setColorAt(i, col.plum[i % 3]);
-
-  /* Mali: the page's own <img> becomes a layer inside the scene, so triangles pass behind and in front of her */
-  const img = document.querySelector("img.me3"); let me = null;
+  const mesh = [new THREE.InstancedMesh(geo, mat, N), new THREE.InstancedMesh(geo, mat, LOOSE)], grp = mesh.map(m => { m.frustumCulled = false; const g = new THREE.Group(); g.add(m); S.add(g); return g; });
+  let me = null;
   if (img) new THREE.TextureLoader().load(img.currentSrc || img.src, t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     me = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: .4, toneMapped: false })); me.renderOrder = 2; S.add(me); img.style.opacity = 0;
   });
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(), K = new THREE.Color();
+  return {
+    size(W, H, d) { R.setPixelRatio(d); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); },
+    group(k, x, y, z, s, a, b, c) { grp[k].position.set(x, y, z); grp[k].scale.setScalar(s); grp[k].rotation.set(a, b, c); },
+    item(k, i, x, y, z, s, a, b, c, C) { E.set(a, b, c); M.compose(P3.set(x, y, z), Q.setFromEuler(E), S3.setScalar(s)); mesh[k].setMatrixAt(i, M); mesh[k].setColorAt(i, K.setRGB(C[0] / 255, C[1] / 255, C[2] / 255, THREE.SRGBColorSpace)); },
+    render(r, W, H, U, turn) {
+      for (const m of mesh) m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
+      if (me) { me.visible = r.bottom > 0 && r.top < H; me.scale.set(r.width * U, r.height * U, 1); me.position.set((r.left + r.width / 2 - W / 2) * U, -(r.top + r.height / 2 - H / 2) * U, 0); me.rotation.y = turn; }
+      R.render(S, cam);
+    }
+  };
+}
 
+/* ---------- engine 2: plain canvas, for browsers without WebGL ---------- */
+async function plain() {
+  const g = cv.getContext("2d"); if (!g) return null;
+  if (img) { try { await img.decode(); } catch {} }
+  const q = .13, P = [[-.88, 1.04], [1.05, 0], [-.88, -1.04]], hex = [];
+  P.forEach((c, i) => { for (const o of [P[(i + 2) % 3], P[(i + 1) % 3]]) hex.push([c[0] + (o[0] - c[0]) * q, c[1] + (o[1] - c[1]) * q]); });
+  const V = [...hex.map(p => [p[0] * .86, p[1] * .86, .39]), ...hex.map(p => [p[0], p[1], .22]), ...hex.map(p => [p[0], p[1], -.39])];
+  const F = [[0, 1, 2, 3, 4, 5], [17, 16, 15, 14, 13, 12]]; for (const b of [0, 6]) for (let i = 0; i < 6; i++) { const j = (i + 1) % 6; F.push([b + i, b + 6 + i, b + 6 + j, b + j]); }
+  const NR = F.map(f => { const [a, b, c] = f.map(i => V[i]), u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n), o = f.reduce((s, i) => [s[0] + V[i][0], s[1] + V[i][1], s[2] + V[i][2]], [0, 0, 0]), z = n[0] * o[0] + n[1] * o[1] + n[2] * o[2] < 0 ? -1 : 1; return n.map(v => v / l * z); });
+  const rot = (a, b, c) => { const A = Math.cos(a), sa = Math.sin(a), B = Math.cos(b), sb = Math.sin(b), Z = Math.cos(c), sc = Math.sin(c); return [B * Z, -B * sc, sb, A * sc + sa * Z * sb, A * Z - sa * sc * sb, -sa * B, sa * sc - A * Z * sb, sa * Z + A * sc * sb, A * B]; };
+  const mul = (m, n) => { const o = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o.push(m[i * 3] * n[j] + m[i * 3 + 1] * n[j + 3] + m[i * 3 + 2] * n[j + 6]); return o; };
+  const G = [{}, {}], L = [.36, .54, .76], items = Array.from({ length: N + LOOSE }, () => ({ c: [0, 0, 0] })), X = new Float32Array(18), Y = new Float32Array(18);
+  let dp = 1, w, h;
+  function draw(o, U) {
+    const m = o.m, s = o.s, C = o.c;
+    for (let i = 0; i < 18; i++) { const v = V[i], z = o.z + (m[6] * v[0] + m[7] * v[1] + m[8] * v[2]) * s, k = D / (D - z) / U; X[i] = w / 2 + (o.x + (m[0] * v[0] + m[1] * v[1] + m[2] * v[2]) * s) * k; Y[i] = h / 2 - (o.y + (m[3] * v[0] + m[4] * v[1] + m[5] * v[2]) * s) * k; }
+    for (let f = 1; f <= F.length; f++) {
+      const j = f % F.length, n = NR[j], nx = m[0] * n[0] + m[1] * n[1] + m[2] * n[2], ny = m[3] * n[0] + m[4] * n[1] + m[5] * n[2], nz = m[6] * n[0] + m[7] * n[1] + m[8] * n[2];
+      if (nx * -o.x + ny * -o.y + nz * (D - o.z) <= 0) continue;
+      const d = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]), t = .5 + d * .56, sp = Math.pow(d, 14) * 42, I = F[j];
+      g.fillStyle = `rgb(${C[0] * t + sp | 0},${C[1] * t + sp | 0},${C[2] * t + sp | 0})`; g.beginPath(); g.moveTo(X[I[0]], Y[I[0]]); for (let a = 1; a < I.length; a++) g.lineTo(X[I[a]], Y[I[a]]); g.fill();
+    }
+  }
+  return {
+    lite: true,
+    size(W, H, d) { dp = Math.min(d, 1.5); w = W; h = H; cv.width = W * dp; cv.height = H * dp; g.setTransform(dp, 0, 0, dp, 0, 0); },
+    group(k, x, y, z, s, a, b, c) { G[k] = { x, y, z, s, m: rot(a, b, c) }; },
+    item(k, i, x, y, z, s, a, b, c, C) { const t = G[k], m = t.m, o = items[k * N + i]; o.x = t.x + (m[0] * x + m[1] * y + m[2] * z) * t.s; o.y = t.y + (m[3] * x + m[4] * y + m[5] * z) * t.s; o.z = t.z + (m[6] * x + m[7] * y + m[8] * z) * t.s; o.s = s * t.s; o.m = mul(m, rot(a, b, c)); o.c[0] = C[0]; o.c[1] = C[1]; o.c[2] = C[2]; o.front = k === 1 && o.z > 0; },
+    render(r, W, H, U) {
+      g.clearRect(0, 0, w, h); const on = r && r.bottom > 0 && r.top < h; items.sort0 ||= items.slice(); const a = items.sort0.sort((p, q) => p.z - q.z);
+      for (const o of a) if (!(on && o.front)) draw(o, U);
+      if (on) { g.drawImage(img, r.left, r.top, r.width, r.height); img.style.opacity = 0; for (const o of a) if (o.front) draw(o, U); }
+    }
+  };
+}
+
+/* ---------- the swarm itself, shared by both engines ---------- */
+const eng = await webgl() || await plain();
+if (eng) run();
+
+function run() {
+  const small = innerWidth < 800; let dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75);
+  const st = Array.from({ length: N }, () => ({ x: (rnd() - .5) * 6, y: (rnd() - .5) * 5, z: rnd() * 5 - 1, s: 0, r: rnd() * TAU, v: .035 + rnd() * .055, k: rnd() * TAU, c: [255, 255, 255] }));
+  const lo = Array.from({ length: LOOSE }, (_, i) => ({ a: i / LOOSE * TAU, y: (rnd() - .5) * 1.9, q: 1.05 + rnd() * .45, s: .03 + rnd() * .055, w: .1 + rnd() * .12, k: rnd() * TAU, c: RGB.plum[i % 3] }));
   let W, H, U; // U: world units per css pixel at z=0
-  function size() { W = document.documentElement.clientWidth; H = cv.clientHeight; R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); U = 2 * D * Math.tan(cam.fov * Math.PI / 360) / H; }
+  function size() { W = document.documentElement.clientWidth; H = cv.clientHeight; eng.size(W, H, dpr); U = 2 * D * Math.tan(FOV * Math.PI / 360) / H; }
   size(); addEventListener("resize", () => { size(); if (still) frame(0); });
-
   const anchors = [...document.querySelectorAll("[data-f]")], ptr = { x: 0, y: 0 };
   if (matchMedia("(pointer:fine)").matches) addEventListener("pointermove", e => { ptr.x = e.clientX / innerWidth - .5; ptr.y = e.clientY / innerHeight - .5; });
-  const root = document.documentElement; let cur = null, tone = "plum", px = 0, py = 0, ps = 1, first = true, morph = 0, spin = 0;
+  let cur = null, px = 0, py = 0, ps = 1, first = true, morph = 0, spin = 0, last = 0;
 
   function pick() {
     let best = null, bv = 0;
     for (const a of anchors) { const r = a.getBoundingClientRect(), v = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)) * (r.width > 0 ? 1 : 0); if (v > bv) { bv = v; best = { a, r }; } }
     return best;
   }
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
-  let last = 0, slow = 0, count = 0;
-
   function frame(now) {
     const t = still ? 2 : now / 1000, dt = Math.min(.05, t - last || .016); last = t;
     const b = pick(); cv.style.visibility = b ? "visible" : "hidden"; if (!b) return;
-    const f = b.a.dataset.f, T = b.a.dataset.tone || "plum", snap = still || first && false;
-    if (f !== cur) { cur = f; morph = 1; } tone = T;
-    const X = (b.r.left + b.r.width / 2 - W / 2) * U, Y = -(b.r.top + b.r.height / 2 - H / 2) * U, SZ = Math.min(b.r.width, b.r.height) / 2 * U * (+b.a.dataset.k || .86);
-    const e = still || first ? 1 : 1 - Math.pow(.0004, dt); px += (X - px) * (b.a.dataset.pin ? 1 : Math.max(e, .3)); py += (Y - py) * (still || first ? 1 : .5); ps += (SZ - ps) * e; first = false;
-    grp.position.set(px, py, b.a.dataset.back ? -1.6 : 0); grp.scale.setScalar(ps);
+    const A = b.a.dataset, f = A.f;
+    if (f !== cur) { cur = f; morph = 1; }
+    const X = (b.r.left + b.r.width / 2 - W / 2) * U, Y = -(b.r.top + b.r.height / 2 - H / 2) * U, SZ = Math.min(b.r.width, b.r.height) / 2 * U * (+A.k || .86);
+    const e = still || first ? 1 : 1 - Math.pow(.0004, dt); px += (X - px) * (A.pin ? 1 : Math.max(e, .3)); py += (Y - py) * (still || first ? 1 : .5); ps += (SZ - ps) * e; first = false;
     morph *= Math.pow(.12, dt); spin += dt * (SPIN[f] || 0);
-    grp.rotation.set((TILT[f] || 0) + ptr.y * .35 + Math.sin(t * .5) * .05, (TURN[f] || 0) * (SPIN[f] ? 0 : 1) + spin % TAU + ptr.x * .6 + Math.sin(t * .4) * .14, 0);
+    eng.group(0, px, py, A.back ? -1.6 : 0, ps, (TILT[f] || 0) + ptr.y * .35 + Math.sin(t * .5) * .05, (TURN[f] || 0) * (SPIN[f] ? 0 : 1) + spin % TAU + ptr.x * .6 + Math.sin(t * .4) * .14, 0);
     if (!SPIN[f]) spin *= .94;
-
-    const g = shape(f), C = col[T];
+    const g = shape(f), C = RGB[A.tone || "plum"];
     for (let i = 0; i < N; i++) {
-      const o = st[i], g0 = g[i], q = g0.p ? { ...g0, ...(u => ({ x: g0.p[0] * u, y: g0.p[1] * u, z: g0.p[2] * u, s: .018 + .016 * Math.sin(u * Math.PI), c: (g0.u * 36 | 0) % 6 ? 3 : 0 }))(.24 + ((g0.u + t * .12) % 1) * .62) } : g0; let y = q.y, s = q.s, z = q.z;
-      if (f === "wave") y = Math.sin(q.x * 5 - t * 2.2) * .22 * Math.cos(q.z * 1.6) + Math.sin(q.z * 4 + t * 1.3) * .1;
-      else if (f === "timeline") { const h = Math.max(0, 1 - Math.abs(q.x - ((t * .32) % 2.4 - 1.2)) * 7); z += h * .22; s *= 1 + h * .5; }
+      const o = st[i], g0 = g[i]; let { x, y, z, s, c } = g0;
+      if (g0.p) { const u = .24 + ((g0.u + t * .12) % 1) * .62; x = g0.p[0] * u; y = g0.p[1] * u; z = g0.p[2] * u; s = .018 + .016 * Math.sin(u * Math.PI); c = (g0.u * 36 | 0) % 6 ? 3 : 0; }
+      if (f === "wave") y = Math.sin(x * 5 - t * 2.2) * .22 * Math.cos(z * 1.6) + Math.sin(z * 4 + t * 1.3) * .1;
+      else if (f === "timeline") { const h = Math.max(0, 1 - Math.abs(x - ((t * .32) % 2.4 - 1.2)) * 7); z += h * .22; s *= 1 + h * .5; }
       else if (f === "feed") z += Math.sin(t * 1.1 + (i / 35 | 0) * 1.3) * .07;
       else if (f === "heart") s *= 1 + Math.max(0, Math.sin(t * 2.4)) * .12;
-      else if (f === "bars") s *= 1 + Math.max(0, Math.sin(t * 1.6 - q.y * 2.4)) * .16;
+      else if (f === "bars") s *= 1 + Math.max(0, Math.sin(t * 1.6 - y * 2.4)) * .16;
       else if (f === "funnel") y -= ((t * .16 + i * .37) % 1) * .1;
       const v = still ? 1 : 1 - Math.pow(1 - o.v, dt * 60), w = still ? 0 : morph * .02;
-      o.x += (q.x - o.x) * v + Math.sin(o.k + t * 3) * w; o.y += (y - o.y) * v + Math.cos(o.k * 2 + t * 3) * w; o.z += (z - o.z) * v + Math.sin(o.k * 3 + t * 2) * w * 2;
-      o.s += (s - o.s) * v; o.r += (q.r - o.r) * v; o.col.lerp(C[q.c], v);
-      const far = Math.min(1.6, Math.hypot(q.x - o.x, y - o.y, z - o.z));
-      E.set(far * 2.2, far * 2.8, o.r); M.compose(P3.set(o.x, o.y, o.z), Q.setFromEuler(E), S3.setScalar(o.s)); swarm.setMatrixAt(i, M); swarm.setColorAt(i, o.col);
+      o.x += (x - o.x) * v + Math.sin(o.k + t * 3) * w; o.y += (y - o.y) * v + Math.cos(o.k * 2 + t * 3) * w; o.z += (z - o.z) * v + Math.sin(o.k * 3 + t * 2) * w * 2;
+      o.s += (s - o.s) * v; o.r += (g0.r - o.r) * v; for (let n = 0; n < 3; n++) o.c[n] += (C[c][n] - o.c[n]) * v;
+      const far = Math.min(1.6, Math.hypot(x - o.x, y - o.y, z - o.z));
+      eng.item(0, i, o.x, o.y, o.z, o.s, far * 2.2, far * 2.8, o.r, o.c);
     }
-    swarm.instanceMatrix.needsUpdate = swarm.instanceColor.needsUpdate = true;
-
-    orb.position.set(px, py, 0); orb.scale.setScalar(ps * (b.a.dataset.back ? .8 : 1)); orb.rotation.set(.12, ptr.x * .4, -.12);
-    for (let i = 0; i < LOOSE; i++) { const o = lo[i], a = o.a + t * o.w * 1.6; E.set(t * o.w * 3 + o.k, a, o.k); M.compose(P3.set(Math.cos(a) * o.q, o.y + Math.sin(t * .6 + o.k) * .06, Math.sin(a) * o.q), Q.setFromEuler(E), S3.setScalar(o.s)); loose.setMatrixAt(i, M); }
-    loose.instanceMatrix.needsUpdate = true;
-
-    if (me) { const r = img.getBoundingClientRect(); me.visible = r.bottom > 0 && r.top < H; me.scale.set(r.width * U, r.height * U, 1); me.position.set((r.left + r.width / 2 - W / 2) * U, -(r.top + r.height / 2 - H / 2) * U, 0); me.rotation.y = still ? 0 : ptr.x * .12; }
-    R.render(S, cam); root.classList.add("gl");
+    eng.group(1, px, py, 0, ps * (A.back ? .8 : 1), .12, ptr.x * .4, -.12);
+    for (let i = 0; i < LOOSE; i++) { const o = lo[i], a = o.a + t * o.w * 1.6; eng.item(1, i, Math.cos(a) * o.q, o.y + Math.sin(t * .6 + o.k) * .06, Math.sin(a) * o.q, o.s, t * o.w * 3 + o.k, a, o.k, o.c); }
+    eng.render(img && img.getBoundingClientRect(), W, H, U, still ? 0 : ptr.x * .12);
+    document.documentElement.classList.add("gl");
   }
   if (still) { const go = () => requestAnimationFrame(() => frame(0)); setTimeout(go, 50); setTimeout(go, 900); addEventListener("scroll", go, { passive: true }); addEventListener("shape", go); return; }
-  let prev = 0;
+  let prev = 0, slow = 0, count = 0;
   (function loop(n) {
     requestAnimationFrame(loop); if (document.hidden) return; frame(n);
     if (prev && ++count > 20 && count < 120) { slow += n - prev > 34; if (slow > 45 && dpr > 1) { dpr = 1; size(); count = 200; } } prev = n;
