@@ -25,11 +25,11 @@
   }
   function frame(t) {
     const W = A.clientWidth, H = A.clientHeight, s = T[0].offsetWidth, cx = W / 2, cy = H / 2, bw = tm.offsetWidth / 2, bh = tm.offsetHeight / 2;
-    const lg = A.querySelector(".lg") ? 14 : 0, Rx = Math.min(W / 2 - s * .56, bw + s * 1.5), pw = v => Math.sign(v) * Math.abs(v) ** .66, Ry = H / 2 - s * .62 - lg;
+    const lg = A.querySelector(".lg") ? 34 : 0, Rx = Math.min(W / 2 - s * .56, bw + s * 1.5), pw = v => Math.sign(v) * Math.abs(v) ** .66, Ry = H / 2 - s * .62 - lg;
     const u = still ? TOTAL - .5 : t % TOTAL, k = Math.min(n, Math.floor(u / STEP - .5)), f = (u / STEP - .5) - k; state(k);
     const sway = Math.sin(t * .5) * 9 - 6; box.style.transform = `rotateY(${sway}deg) rotateX(${4 + Math.sin(t * .37) * 3}deg)`; box.style.setProperty("--dx", (sway > 0 ? -1 : 1) * (2 + Math.abs(sway) * .25) + "px");
     const P = T.map((e, i) => {
-      const a = -Math.PI / 2 + i / n * Math.PI * 2 + (still ? 0 : t * .13), z = Math.sin(a), sc = 1 + z * .1 + (i === k ? .12 : 0), p = [cx + pw(Math.cos(a)) * Rx, cy + pw(Math.sin(a)) * Ry - lg * .5];
+      const a = -Math.PI / 2 + i / n * Math.PI * 2 + (still ? 0 : t * .13), z = Math.sin(a), sc = 1 + z * .1 + (i === k ? .12 : 0), p = [cx + pw(Math.cos(a)) * Rx, cy + pw(Math.sin(a)) * Ry - lg * .6];
       e._s = (e._s || 1) + (sc - (e._s || 1)) * (still ? 1 : .12);
       e.style.transform = `translate(${p[0]}px,${p[1]}px) scale(${e._s})`; const b = e.firstElementChild;
       b.style.setProperty("--ry", Math.cos(a) * -30 + Math.sin(t * .9 + i) * 8 + "deg"); b.style.setProperty("--rx", Math.sin(a) * 18 + Math.cos(t * .7 + i * 2) * 5 + "deg");

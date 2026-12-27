@@ -167,7 +167,7 @@ def page(p):
     tm = f'<div class="fine2" style="margin-top:28px">{p["terms"]}</div>' if g("terms") else ""
     h += f'<section class="w sec"><div class="in two"><h2>שאלות שחוזרות</h2><div class="fq">{fq}{tm}</div></div></section>\n<section class="fg sec"><div class="in"><h2>ממשיכים מכאן</h2>{rows(r, [by[s] for s in p["rel"]])}</div></section>\n'
     s = foot(r)
-    if g("hero"): s = s.replace("</body>", f'<script src="{r}assets/js/agents.js?v=2"></script>\n</body>')
+    if g("hero"): s = s.replace("</body>", f'<script src="{r}assets/js/agents.js?v=3"></script>\n</body>')
     return h + s
 
 def services():
