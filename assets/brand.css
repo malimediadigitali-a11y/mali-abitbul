@@ -168,3 +168,8 @@ h1{font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.03em}
 .ag .tl3 em{position:absolute;top:calc(100% + 12px);left:50%;translate:-50% 0;font-style:normal;font-weight:700;font-size:15px;color:#fff}
 .ag .tl3.on:not(.lg) span{background:#D82878}.ag .tl3.on:not(.lg) b{color:#fff}.ag .tl3.on.lg span{box-shadow:0 0 0 5px #D82878}
 @media(max-width:900px){.ag{order:-1;height:450px;min-height:0;--t:62px;margin-inline:-10px}.ag .tm{width:49%}.ag .tb3{padding:9px 8px}.ag ol{font-size:11px;line-height:1.7}.ag .tb3>p:first-child{font-size:12px;padding-bottom:5px;margin-bottom:5px}.ag .now{font-size:14px!important}.ag .tl3 b{font-size:12.5px}.ag .tl3 em{font-size:13px;top:calc(100% + 6px)}}
+.ag .tmk{position:absolute;top:calc(100% + 10px);inset-inline:0;margin:0;text-align:center;font-size:13px;color:#C8C9C9}
+.ag .lg span{align-content:center;gap:7px}.ag .lg img{width:auto;height:44px;max-width:52px}
+.ag .lg em{position:static;translate:none;color:var(--plum);font-size:14px;line-height:1}
+.ag .tl3.on.lg span{box-shadow:inset 0 0 0 5px #D82878}
+@media(max-width:900px){.ag:has(.tmk){margin-bottom:44px}.ag:has(.lg){--t:66px}.ag .lg span{gap:5px}.ag .lg img{height:32px;max-width:38px}.ag .lg em{font-size:12px}.ag .tl3.on.lg span{box-shadow:inset 0 0 0 4px #D82878}}

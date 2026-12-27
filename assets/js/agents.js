@@ -25,7 +25,7 @@
   }
   function frame(t) {
     const W = A.clientWidth, H = A.clientHeight, s = T[0].offsetWidth, cx = W / 2, cy = H / 2, bw = tm.offsetWidth / 2, bh = tm.offsetHeight / 2;
-    const lg = A.querySelector(".lg") ? 34 : 0, Rx = Math.min(W / 2 - s * .56, bw + s * 1.5), pw = v => Math.sign(v) * Math.abs(v) ** .66, Ry = H / 2 - s * .62 - lg;
+    const lg = 0, Rx = Math.min(W / 2 - s * .56, bw + s * 1.5), pw = v => Math.sign(v) * Math.abs(v) ** .66, Ry = H / 2 - s * .62 - lg;
     const u = still ? TOTAL - .5 : t % TOTAL, k = Math.min(n, Math.floor(u / STEP - .5)), f = (u / STEP - .5) - k; state(k);
     const sway = Math.sin(t * .5) * 9 - 6; box.style.transform = `rotateY(${sway}deg) rotateX(${4 + Math.sin(t * .37) * 3}deg)`; box.style.setProperty("--dx", (sway > 0 ? -1 : 1) * (2 + Math.abs(sway) * .25) + "px");
     const P = T.map((e, i) => {
