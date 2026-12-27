@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """בונה את כל עמודי האתר מתוך content.py. הרצה מתיקיית האתר: python3 _src/build.py"""
-import html, json, os, sys
+import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import PAGES, THANKS, OPT
 SITE = "https://mali-abitbul.com/"
@@ -26,7 +26,7 @@ def head(title, desc, path, r, ld=None, noindex=False, tone="plum", attrs=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}assets/home/og.jpg">
 <link rel="icon" href="{r}assets/mali-symbol.png">
 <link rel="preload" href="{r}assets/fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/brand.css">
+<link rel="stylesheet" href="{r}assets/brand.css?v=4">
 {j}</head>
 <body{attrs}>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -98,6 +98,24 @@ def crumbs(name, path):
     it = [("דף הבית", SITE), ("שירותים", SITE + "services/"), (name, SITE + path)]
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(it)]}
 
+def photo(x, alt):
+    """כל תמונה מוצגת ביחס המקורי שלה, כדי שאף פנים לא ייחתכו"""
+    from PIL import Image
+    w, h = Image.open(x.replace("../", "", 1)).size
+    return f'<img src="{x}" alt="{e(alt)}" width="{w}" height="{h}" style="--r:{w / h:.3f}" loading="lazy">'
+
+# סוכן שמפעיל כמה כלי AI. לוגו: שמים קובץ בשם הכלי (png / svg / webp) בתיקייה assets/logos ומריצים בנייה
+TOOLS = [("gemini", "Gemini", "research", "חוקר את הנושא"), ("chatgpt", "ChatGPT", "ideas", "מציע רעיונות"), ("claude", "Claude", "build", "כותב ובונה"), ("muse", "Muse", "visuals", "יוצר תמונות"), ("copilot", "Copilot", "report", "מסכם לדוח")]
+def agents(r):
+    t = ""
+    for k, n, fn, he in TOOLS:
+        f = next((f"assets/logos/{k}.{x}" for x in ("svg", "png", "webp") if os.path.exists(f"assets/logos/{k}.{x}")), None)
+        face = f'<img src="{r}{f}" alt="">' if f else f"<b>{n}</b>"
+        t += f'<div class="tl3{" lg" if f else ""}" data-n="{n}" data-he="{he}"><div class="bx"><i class="s"></i><i class="u"></i><span>{face}</span></div>{f"<em>{n}</em>" if f else ""}</div>'
+    code = "".join(f'<li><u>await</u> <b>{k}</b>.{fn}()</li>' for k, n, fn, he in TOOLS)
+    return f'''<div class="ag" id="ag" role="img" aria-label="המחשה: סוכן AI מפעיל בזה אחר זה את Gemini, ChatGPT, Claude, Muse ו-Copilot, ומעביר את התוצאה מכלי לכלי">
+  <svg aria-hidden="true"></svg><div class="tm" aria-hidden="true"><div class="tb3"><p>agent.js</p><ol dir="ltr"><li><u>agent</u>.start()</li>{code}<li class="dn">done</li></ol><p class="now" dir="rtl"></p></div></div>{t}</div>'''
+
 def rows(r, ps):
     return '<div class="rel">' + "".join(f'<a href="{r}{p["slug"]}/"><b>{e(p["short"])}</b><span>{e(p["card"])}</span><i class="tri"></i></a>' for p in ps) + "</div>"
 
@@ -115,12 +133,12 @@ def page(p):
     h += f'''<section class="st top3" data-bg="{BG[p["tone"]]}"><div class="in">
   <div><p class="bc"><a href="../">דף הבית</a> / <a href="../services/">שירותים</a></p><h1>{e(p["h1"])}</h1><p class="big">{e(p["lead"])}</p>
   <div class="go"><a class="btn w1" href="#contact"{dl}>{e(cta)}</a><a class="btn l" href="{WA}" {OUT}>שאלה בוואטסאפ</a></div>{nx}</div>
-  <div class="an" data-f="{p["f"]}" data-tone="{p["tone"]}" aria-hidden="true"></div>
+  {agents(r) if g("hero") else f'<div class="an" data-f="{p["f"]}" data-tone="{p["tone"]}" aria-hidden="true"></div>'}
 </div></section>
 <div class="fc"><dl class="in" style="margin-block:0">{facts}</dl></div>
 <section class="w sec"><div class="in"><div class="two"><h2>{e(p["h2"])}</h2><div class="pr">{"".join(f"<p>{e(x)}</p>" for x in p["body"])}</div></div>'''
     ph = g("photos") or ([p["img"]] if g("img") else [])
-    if ph: h += '<div class="fan">' + "".join(f'<img src="{x}" alt="{e(p["short"])} עם מלי אביטבול" loading="lazy">' for x in ph) + "</div>"
+    if ph: h += '<div class="fan">' + "".join(photo(x, f'{p["short"]} עם מלי אביטבול') for x in ph) + "</div>"
     inc = "".join(f"<li><b>{e(a)}</b>{e(b)}</li>" for a, b in p["inc"])
     h += f'</div></section>\n<section class="fg sec"><div class="in two"><h2>{e(p["inc_h"])}</h2><ul class="ls">{inc}</ul></div></section>\n'
     if g("levels"):
@@ -148,7 +166,9 @@ def page(p):
     fq = "".join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}<i class="tri"></i></summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(p["faq"]))
     tm = f'<div class="fine2" style="margin-top:28px">{p["terms"]}</div>' if g("terms") else ""
     h += f'<section class="w sec"><div class="in two"><h2>שאלות שחוזרות</h2><div class="fq">{fq}{tm}</div></div></section>\n<section class="fg sec"><div class="in"><h2>ממשיכים מכאן</h2>{rows(r, [by[s] for s in p["rel"]])}</div></section>\n'
-    return h + foot(r)
+    s = foot(r)
+    if g("hero"): s = s.replace("</body>", f'<script src="{r}assets/js/agents.js?v=2"></script>\n</body>')
+    return h + s
 
 def services():
     r = "../"
@@ -172,6 +192,7 @@ def thanks(t):
 ''' + foot(r, cta=f'<a class="btn p" href="{r}guides/">למדריכים</a>')
 
 def write(path, s):
+    s = re.sub(r"(<h[123][^>]*>)(.*?)(</h[123]>)", lambda m: m[1] + re.sub("(?<=[א-ת])-(?=[A-Z])", "\u2060-\u2060", m[2]) + m[3], s)
     if 'id="contact"' not in s: s = s.replace('<a class="btn p" href="#contact">בואו נדבר</a>', f'<a class="btn p" href="{WA}" {OUT}>וואטסאפ</a>')
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True); open(path, "w").write(s)
 
