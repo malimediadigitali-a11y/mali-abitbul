@@ -12,7 +12,7 @@ window.MALI = {
     endpoint: "",         // כתובת ה-Web App של Apps Script. ריק: הליד נשלח לוואטסאפ
     whatsapp: "972532320777"
   },
-  contactEmail: "", mali.mediadigitali@gmail.com      // כתובת המייל שתוצג באתר. ממלאים בין הגרשיים
+  contactEmail: "mali.mediadigitali@gmail.com",   // כתובת המייל שתוצג באתר. ממלאים בין הגרשיים
   links: {
     course: "https://pay.grow.link/NTkyNDE~4e0f7e413c96c212998a628110dbd6bb-MzkzMzE3OQ",   // סליקה לקורס הדיגיטלי
     instagram: "https://pay.grow.link/NTkyNDE~4f099d67cef2e21a7bdaa7d8dd903eea-NDIxNjk4NQ",   // סליקה לסדנת אינסטגרם. פעיל רק כשיש למטה מועד עתידי
