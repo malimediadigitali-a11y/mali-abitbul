@@ -60,8 +60,10 @@
 
   /* ---------- links and dates from config ---------- */
   const ROOT = document.documentElement.dataset.root || "";
-  for (const a of document.querySelectorAll("[data-link]")) { const u = C.links[a.dataset.link]; if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; } }
-  for (const e of document.querySelectorAll("[data-next]")) { const d = C.next[e.dataset.next], m = /(\d+)\.(\d+)\.(\d+)/.exec(d || ""), past = m && new Date(2000 + m[3] % 100, m[2] - 1, +m[1] + 1) < new Date(); if (d && !past) { e.textContent = "המועד הבא: " + d; e.hidden = false; } }
+  // מועד קרוב מתוך ההגדרות. מועד שעבר או ריק: לא מוצג, וכפתור התשלום מוביל לטופס
+  const next = k => { const d = C.next[k], m = /(\d+)\.(\d+)\.(\d+)/.exec(d || ""); return d && !(m && new Date(2000 + m[3] % 100, m[2] - 1, +m[1] + 1) < new Date()) ? d : ""; };
+  for (const a of document.querySelectorAll("[data-link]")) { const u = C.links[a.dataset.link]; if (u && (!a.dataset.when || (C.payOpen?.[a.dataset.when] && next(a.dataset.when)))) { a.href = u; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; } }
+  for (const e of document.querySelectorAll("[data-next]")) { const d = next(e.dataset.next); if (d) { e.textContent = "המועד הבא: " + d; e.hidden = false; } }
 
   if (C.contactEmail) for (const e of document.querySelectorAll("[data-email]")) { const a = document.createElement("a"); a.href = "mailto:" + C.contactEmail; a.textContent = C.contactEmail; e.replaceChildren(" מייל: ", a); e.hidden = false; }
 

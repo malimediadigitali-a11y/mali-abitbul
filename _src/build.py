@@ -72,8 +72,8 @@ def foot(r, extra="", cta=None):
   <div class="cr">© מלי אביטבול. צילום: אמיר ארליך, ענת פנחס, עמית גלבר. <a href="{r}privacy/">מדיניות פרטיות</a> &nbsp; <a href="{r}accessibility/">נגישות</a></div>
 </div></footer>
 <div class="bar"><a class="btn o" href="{WA}" {OUT}>וואטסאפ</a>{cta or '<a class="btn p" href="#contact">חזרו אליי</a>'}</div>
-<script src="{r}assets/config.js"></script>
-<script src="{r}assets/site.js"></script>
+<script src="{r}assets/config.js?v=2"></script>
+<script src="{r}assets/site.js?v=2"></script>
 <script>
 {{
   const S = [...document.querySelectorAll("[data-bg]")], R = document.documentElement; let b = "";
@@ -126,7 +126,7 @@ def page(p):
     item.update({"inLanguage": "he"} if course else {"areaServed": "IL", "serviceType": p["short"]})
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}
     cta = g("cta", "בואו נדבר על זה")
-    dl = f' data-link="{p["buy"]}"' if g("buy") else ""
+    dl = f' data-link="{p["buy"]}"' + (f' data-when="{p["next"]}"' if g("next") else "") if g("buy") else ""
     nx = f'<p class="nx" data-next="{p["next"]}" hidden></p>' if g("next") else ""
     facts = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["facts"])
     h = head(p["title"] + " | מלי אביטבול", p["desc"], path, r, [item, faq, crumbs(p["short"], path)], tone=p["tone"])
@@ -202,6 +202,7 @@ if __name__ == "__main__":
     for p in PAGES: write(p["slug"] + "/index.html", page(p))
     write("services/index.html", services())
     for t in THANKS: write(f"thanks/{t[0]}/index.html", thanks(t))
+    write("paid-ads-training/index.html", f'<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>סדנת קידום ממומן</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE}paid-ads-workshop/"><meta http-equiv="refresh" content="0;url=../paid-ads-workshop/"></head><body><a href="../paid-ads-workshop/">לסדנת קידום ממומן 1:1</a></body></html>')
     guides = [d for d in ("guides", "plan2027", "ai-visibility", "business-prompts", "gemini-for-business", "instagram-bio", "instagram-carousel", "free-fonts") if os.path.exists(d)]
     urls = ["", "services/"] + [p["slug"] + "/" for p in PAGES] + [g + "/" for g in guides] + ["privacy/", "accessibility/"]
     open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
