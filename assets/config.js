@@ -20,12 +20,12 @@ window.MALI = {
     courseGroup: "https://chat.whatsapp.com/F2fxdgieADlJTqWUpt3Pzo?s=cl&p=i&iam=2"                       // קבוצת הוואטסאפ של בוגרי הקורס, יופיע בדף התודה של הקורס
   },
   payOpen: {                              // true: כפתור הסדנה עובר לתשלום. false: הכפתור מוביל לטופס
-    reels: false,                         // להפעיל אחרי שהתאריך בדף הסליקה תואם לאתר
-    instagram: false                      // להפעיל אחרי שהתאריך והמחיר בדף הסליקה תואמים לאתר
+    reels: true,
+    instagram: true
   },
   next: {                                 // המועד הבא. מועד שעבר נעלם לבד. ריק: הדף מזמין להשאיר פרטים. לדוגמה: "15.2.27, 10:00 עד 14:00"
-    reels: "4.2.27",
-    instagram: "21.1.27",
+    reels: "4.2.27, 10:00 עד 14:00",
+    instagram: "21.1.27, 10:00 עד 13:00",
     event: ""
   }
 };

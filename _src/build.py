@@ -26,7 +26,7 @@ def head(title, desc, path, r, ld=None, noindex=False, tone="plum", attrs=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}assets/home/og.jpg">
 <link rel="icon" href="{r}assets/mali-symbol.png">
 <link rel="preload" href="{r}assets/fonts/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}assets/brand.css?v=6">
+<link rel="stylesheet" href="{r}assets/brand.css?v=7">
 {j}</head>
 <body{attrs}>
 <a class="skip" href="#main">דילוג לתוכן</a>
@@ -72,8 +72,8 @@ def foot(r, extra="", cta=None):
   <div class="cr">© מלי אביטבול. צילום: אמיר ארליך, ענת פנחס, עמית גלבר. <a href="{r}privacy/">מדיניות פרטיות</a> &nbsp; <a href="{r}accessibility/">נגישות</a></div>
 </div></footer>
 <div class="bar"><a class="btn o" href="{WA}" {OUT}>וואטסאפ</a>{cta or '<a class="btn p" href="#contact">חזרו אליי</a>'}</div>
-<script src="{r}assets/config.js?v=2"></script>
-<script src="{r}assets/site.js?v=2"></script>
+<script src="{r}assets/config.js?v=4"></script>
+<script src="{r}assets/site.js?v=3"></script>
 <script>
 {{
   const S = [...document.querySelectorAll("[data-bg]")], R = document.documentElement; let b = "";
@@ -104,17 +104,12 @@ def photo(x, alt):
     w, h = Image.open(x.replace("../", "", 1)).size
     return f'<img src="{x}" alt="{e(alt)}" width="{w}" height="{h}" style="--r:{w / h:.3f}" loading="lazy">'
 
-# סוכן שמפעיל כמה כלי AI. לוגו: שמים קובץ בשם הכלי (png / svg / webp) בתיקייה assets/logos ומריצים בנייה
-TOOLS = [("gemini", "Gemini", "research", "חוקר את הנושא"), ("chatgpt", "ChatGPT", "ideas", "מציע רעיונות"), ("claude", "Claude", "build", "כותב ובונה"), ("muse", "Muse", "visuals", "יוצר תמונות"), ("copilot", "Copilot", "report", "מסכם לדוח")]
+# משפך הלמידה. לוגו: קובץ png בשם הכלי, באותיות קטנות, בתיקייה assets/logos
+TOOLS = ["Gemini", "ChatGPT", "Claude", "Muse", "Copilot"]
+STAGES = [("מכירים", "איזה כלי מתאים למה"), ("מתרגלים", "על משימות אמיתיות"), ("בונים", "סוכן ואוטומציה")]
 def agents(r):
-    t = ""
-    for k, n, fn, he in TOOLS:
-        f = next((f"assets/logos/{k}.{x}" for x in ("svg", "png", "webp") if os.path.exists(f"assets/logos/{k}.{x}")), None)
-        face = f'<img src="{r}{f}" alt="">' if f else f"<b>{n}</b>"
-        t += f'<div class="tl3{" lg" if f else ""}" data-n="{n}" data-he="{he}"><div class="bx"><i class="s"></i><i class="u"></i><span>{face}{f"<em>{n}</em>" if f else ""}</span></div></div>'
-    code = "".join(f'<li><u>await</u> <b>{k}</b>.{fn}()</li>' for k, n, fn, he in TOOLS)
-    return f'''<div class="ag" id="ag" role="img" aria-label="המחשה: סוכן AI מפעיל בזה אחר זה את Gemini, ChatGPT, Claude, Muse ו-Copilot, ומעביר את התוצאה מכלי לכלי">
-  <svg aria-hidden="true"></svg><div class="tm" aria-hidden="true"><div class="tb3"><p>agent.js</p><ol dir="ltr"><li><u>agent</u>.start()</li>{code}<li class="dn">done</li></ol><p class="now" dir="rtl"></p></div></div>{t}<p class="tmk">הלוגואים שייכים לבעליהם ומוצגים להמחשת הכלים הנלמדים</p></div>'''
+    li = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in STAGES)
+    return f'''<div class="fn" id="fn" data-names="{",".join(TOOLS)}" data-src="{r}assets/logos/"><canvas role="img" aria-label="משפך למידה: {", ".join(TOOLS)} נכנסים מלמעלה, ולמטה יוצא סוכן שעובד בארגון"></canvas><ol>{li}</ol><p class="out">סוכן שעובד בארגון שלכם</p><p class="tmk">הלוגואים שייכים לבעליהם ומוצגים להמחשת הכלים הנלמדים</p></div>'''
 
 def rows(r, ps):
     return '<div class="rel">' + "".join(f'<a href="{r}{p["slug"]}/"><b>{e(p["short"])}</b><span>{e(p["card"])}</span><i class="tri"></i></a>' for p in ps) + "</div>"
@@ -167,7 +162,7 @@ def page(p):
     tm = f'<div class="fine2" style="margin-top:28px">{p["terms"]}</div>' if g("terms") else ""
     h += f'<section class="w sec"><div class="in two"><h2>שאלות שחוזרות</h2><div class="fq">{fq}{tm}</div></div></section>\n<section class="fg sec"><div class="in"><h2>ממשיכים מכאן</h2>{rows(r, [by[s] for s in p["rel"]])}</div></section>\n'
     s = foot(r)
-    if g("hero"): s = s.replace("</body>", f'<script src="{r}assets/js/agents.js?v=4"></script>\n</body>')
+    if g("hero"): s = s.replace("</body>", f'<script src="{r}assets/js/funnel.js?v=1"></script>\n</body>')
     return h + s
 
 def services():
