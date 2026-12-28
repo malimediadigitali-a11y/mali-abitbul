@@ -9,7 +9,7 @@ window.MALI = {
     askConsent: true      // true: הפיקסלים נטענים רק אחרי אישור הגולש
   },
   leads: {
-    endpoint: "",         // כתובת ה-Web App של Apps Script. ריק: הליד נשלח לוואטסאפ
+    endpoint: "https://script.google.com/macros/s/AKfycbx5okVupKF0BOvFhr-5iuSH33smAkUVjrgVYQKGumXwoFnrQCVwDyDsBoU57rpYOKAaSA/exec",         // כתובת ה-Web App של Apps Script. ריק: הליד נשלח לוואטסאפ
     whatsapp: "972532320777"
   },
   contactEmail: "mali.mediadigitali@gmail.com",   // כתובת המייל שתוצג באתר. ממלאים בין הגרשיים

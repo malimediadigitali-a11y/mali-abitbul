@@ -72,7 +72,7 @@ def foot(r, extra="", cta=None):
   <div class="cr">© מלי אביטבול. צילום: אמיר ארליך, ענת פנחס, עמית גלבר. <a href="{r}privacy/">מדיניות פרטיות</a> &nbsp; <a href="{r}accessibility/">נגישות</a></div>
 </div></footer>
 <div class="bar"><a class="btn o" href="{WA}" {OUT}>וואטסאפ</a>{cta or '<a class="btn p" href="#contact">חזרו אליי</a>'}</div>
-<script src="{r}assets/config.js?v=5"></script>
+<script src="{r}assets/config.js?v=6"></script>
 <script src="{r}assets/site.js?v=3"></script>
 <script>
 {{
