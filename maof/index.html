@@ -146,7 +146,7 @@ const last=()=>S.length-1, step=d=>{do i+=d;while(i>0&&i<last()&&!on(S[i]))};
 const SR=LIVE&&(window.SpeechRecognition||window.webkitSpeechRecognition), DROID=/Android/i.test(navigator.userAgent);
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg>';
 const ML={"":"להקליט תשובה",wait:"מאשרים את המיקרופון...",on:"מקשיבה. לסיום לוחצים כאן",end:"רגע, מסיימת לכתוב..."};
-const voice=p=>SR&&(p.t==="tx"||p.t==="in"&&!p.ac&&!p.ty&&!p.ltr);
+const voice=p=>(SR||!LIVE)&&(p.t==="tx"||p.t==="in"&&!p.ac&&!p.ty&&!p.ltr);
 const micBtn=p=>`<button type="button" class="mic" data-mic="${p.k}" aria-label="${ML[""]}: ${esc(p.l||S[i].q)}">${MIC}<span>${ML[""]}</span></button>`;
 const join=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(" ");
 const grow=e=>{if(e?.classList.contains("ln")){e.style.height="auto";e.style.height=e.scrollHeight+3+"px"}};
@@ -222,7 +222,7 @@ const partOf=k=>S[i].p.find(p=>p.k===k);
 document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k)return;if(rec?.k===k)cut();grow(e.target);A[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;save();bad("");clearTimeout(token.t);token.t=setTimeout(()=>token(),700)});
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.mic)return mic(d.mic);
+  if(d.mic)return LIVE?mic(d.mic):bad("זו תצוגה מקדימה. ההקלטה עצמה פועלת בשאלון שבאתר.");
   if(d.o){const p=partOf(d.o);bad("");
     if(p.t==="many"){let v=[...(A[d.o]||[])];if(v.includes(d.v))v=v.filter(x=>x!==d.v);else if(d.v===p.none)v=[d.v];else{v=v.filter(x=>x!==p.none);if(v.length>=p.max)return bad(`אפשר לבחור עד ${p.max}. בטלו אחת כדי להחליף.`);v.push(d.v)}A[d.o]=v}
     else{if(d.o==="track"&&A.track!==d.v)delete A.out;A[d.o]=d.v}
