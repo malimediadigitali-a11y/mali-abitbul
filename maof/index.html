@@ -131,7 +131,7 @@ const CFG={
   wa:"972532320777",
   endpoint:"https://script.google.com/macros/s/AKfycbx5okVupKF0BOvFhr-5iuSH33smAkUVjrgVYQKGumXwoFnrQCVwDyDsBoU57rpYOKAaSA/exec",
   office:"https://cal.com/mali.abitbul/frontal-meeting-120min",
-  zoom:""   // קישור לקביעת מפגש זום של שעתיים. ריק: מופיע טקסט שמלי תשלח קישור
+  zoom:"https://cal.com/mali.abitbul/frontal-meeting-120min"   // מלי: זום נקבע באותו קישור
 };
 const LIVE=/(^|\.)mali-abitbul\.com$/.test(location.hostname), KEY="maof_v1";
 const $=s=>document.querySelector(s);
@@ -265,7 +265,7 @@ async function result(demo){
   $("#res").innerHTML=`${demo?'<div class="demo np"><span>נתוני דוגמה.</span><button type="button" id="home">חזרה</button></div>':""}
   <section class="b d"><div><img class="lg" src="assets/mali-logo-on-dark.png" alt="MALI Media &amp; Digital" width="520" height="292"><h1>${esc(A.name)}, זאת נקודת הפתיחה שלכם</h1><p>תמונת מצב לפי התשובות שלכם. זה לא ציון, זה המקום שממנו מתחילים לטפס.</p>
   <div class="act np"><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}">שליחה למלי בוואטסאפ</a></div><p id="sent" role="status" class="np">${LIVE&&!demo?SENT[A.sent?"ok":"wait"]:SENT.no}</p></div></section>
-  <section class="b" id="book"><div><h2>עכשיו קובעים את 7 המפגשים</h2>${A.morning==="hard"?"<p>כתבתם שהבוקר מורכב לכם. נדבר קודם, ואחרי שנמצא פתרון נקבע את המפגשים.</p>":book?`<p>ביומן קובעים מפגש אחד בכל פעם, ולכן חוזרים על הקביעה 7 פעמים.</p>${li(["לבחור שעה 9:00 או 11:15. כל מפגש נמשך שעתיים",...(A.loc==="zoom"?["מפגש אחד בשבוע לכל היותר"]:[]),"לפחות מפגש אחד בכל חודש, והאחרון לפני התאריך שבהזמנה ממעוף",`לכתוב בקביעה את אותו שם ואת אותו טלפון: ${esc(A.name)}, ${esc(A.phone)}`])}<div class="act np"><a class="btn" href="${esc(book)}" target="_blank" rel="noopener">לקביעת מפגש ביומן</a></div>`:"<p>את הקישור לקביעת מפגשי הזום אשלח לכם בוואטסאפ, אחרי שאעבור על התשובות.</p>"}<p>את שעת הייעוץ הנוספת שומרים לשאלות שיעלו בין המפגשים.</p></div></section>
+  <section class="b" id="book"><div><h2>עכשיו קובעים את 7 המפגשים</h2>${A.morning==="hard"?"<p>כתבתם שהבוקר מורכב לכם. נדבר קודם, ואחרי שנמצא פתרון נקבע את המפגשים.</p>":book?`<p>ביומן קובעים מפגש אחד בכל פעם, ולכן חוזרים על הקביעה 7 פעמים.</p>${li(["לבחור שעה 9:00 או 11:15. כל מפגש נמשך שעתיים",...(A.loc==="zoom"?["הקישור הזה משמש גם למפגשי זום","מפגש אחד בשבוע לכל היותר"]:[]),"לפחות מפגש אחד בכל חודש, והאחרון לפני התאריך שבהזמנה ממעוף",`לכתוב בקביעה את אותו שם ואת אותו טלפון: ${esc(A.name)}, ${esc(A.phone)}`])}<div class="act np"><a class="btn" href="${esc(book)}" target="_blank" rel="noopener">לקביעת מפגש ביומן</a></div>`:"<p>את הקישור לקביעת מפגשי הזום אשלח לכם בוואטסאפ, אחרי שאעבור על התשובות.</p>"}<p>את שעת הייעוץ הנוספת שומרים לשאלות שיעלו בין המפגשים.</p></div></section>
   <section class="b"><div><h2>איפה העסק עומד היום</h2>${lvHtml()}</div></section>
   <section class="b g"><div><h2>המסלול שלכם: ${trackName()}</h2>${isB()?`<p>${esc(A.offer)}: זה מה שנקדם קודם. את הקמפיין בונים רק אחרי שהמסר וההצעה ברורים.</p>`:`<ol class="foc">${focusOrder().map(k=>`<li>${TN[k]}</li>`).join("")}</ol>`}<p>המפגש הראשון מתחיל תמיד במיצוב, כי כל השאר נשען עליו. את הסדר המדויק נסגור יחד.</p></div></section>
   <section class="b"><div><h2>לאן הולכים</h2><p class="quote">אחרי 7 מפגשים אדע לבד ${esc(A.able)}, ואפסיק ${esc(A.nomore)}.</p>
