@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שאלון מיפוי, תוכנית מעוף</title>
+<meta name="description" content="רבע שעה של כנות לפני המפגש הראשון: איפה העסק עומד, מה בוער ולאן הולכים.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#49144F">
+<meta property="og:title" content="שאלון מיפוי, תוכנית מעוף"><meta property="og:description" content="רבע שעה של כנות לפני המפגש הראשון עם מלי אביטבול"><meta property="og:image" content="https://mali-abitbul.com/assets/home/og.jpg">
+<link rel="icon" href="assets/mali-symbol.png">
+<style>
+@font-face{font-family:Assistant;src:url(assets/he.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;src:url(assets/la.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+20AC,U+2122}
+:root{--plum:#49144F;--deep:#2E0B33;--mag:#D82878;--magink:#B81D62;--silver:#C8C9C9;--fog:#F1F0F1;--ink:#1B0A1E;--mute:#5B4A5E}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{color-scheme:light;margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-weight:800;line-height:1.12;color:var(--plum);text-wrap:balance}
+img{display:block;max-width:100%}[hidden]{display:none!important}a{color:var(--magink)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 26px;border:0;border-radius:10px;background:var(--mag);color:#fff;font:800 19px/1.2 Assistant,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--magink)}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.tri{display:inline-block;width:.7em;height:.8em;background:var(--mag);clip-path:polygon(100% 0,100% 100%,0 50%);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.np{display:none!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+
+<style>
+#intro{min-height:100%;background:var(--plum);color:#fff;display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+#intro h1{color:#fff;font-size:clamp(38px,6.4vw,68px);line-height:1.02}
+#intro .top{padding:20px max(5vw,20px)}#intro .top img{height:54px;width:auto}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:end;max-width:1240px;width:100%;margin-inline:auto;padding-inline:max(5vw,20px);gap:24px}
+.say{display:grid;gap:18px;justify-items:start;align-self:center;padding-block:12px 40px}.say p{max-width:34em;font-size:20px}
+.say .sm{font-size:16px;color:#E9DCEB}
+.pic{position:relative;height:min(70vh,640px)}
+.pic img{position:absolute;bottom:0;right:50%;translate:50% 0;height:94%;width:auto;max-width:none;z-index:2;animation:up .9s cubic-bezier(.2,.8,.2,1) both .25s}
+.st{position:absolute;bottom:0;width:20.5%;background:var(--mag);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+.fl{position:absolute;z-index:3;width:34px;height:40px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 50%);animation:fl 4s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes fl{to{transform:translate(-12px,-22px)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:0}.say{padding-block:4px 18px;gap:14px}.say p{font-size:18px}.pic{height:min(44vh,360px)}#intro .top{padding-block:14px}#intro .top img{height:44px}}
+.demo{background:#fff;color:var(--ink);padding:12px max(5vw,20px);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:16px}
+.demo button{background:none;border:0;padding:10px 0;font:700 16px Assistant,Arial,sans-serif;color:var(--magink);text-decoration:underline;cursor:pointer}
+</style>
+<section id="intro">
+  <div><div class="demo np" id="demo" hidden><span>תצוגה מקדימה למלי בלבד. עם נתוני דוגמה:</span><button type="button" data-demo="res">מה הלקוח מקבל</button><button type="button" data-demo="mali">מה מלי מקבלת</button></div>
+  <div class="top"><img src="assets/mali-logo-on-dark.png" alt="MALI Media &amp; Digital" width="520" height="292"></div></div>
+  <div class="hero">
+    <div class="say">
+      <h1>לפני שעולים שלב, בודקים איפה עומדים</h1>
+      <p>היי, אני מלי, היועצת שלכם במעוף. השאלון הזה הוא ההכנה למפגש הראשון שלנו. כמה שהתשובות כנות יותר, ככה 15 השעות שלכם יעבדו קשה יותר בשבילכם.</p>
+      <button class="btn" type="button" id="go">מתחילים <i class="tri" style="background:#fff"></i></button>
+      <button class="btn o" type="button" id="fresh" hidden>להתחיל מחדש</button>
+      <p class="sm">12 עד 15 דקות. אין תשובות נכונות. <span id="canrec" hidden>בשאלות הפתוחות אפשר לענות גם בהקלטה. </span>התשובות נשמרות במכשיר שלכם, ונשלחות אליי רק כשתסיימו ותלחצו על שליחה. <a style="color:#fff" href="https://mali-abitbul.com/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <i class="st" style="right:0;height:12%;background:#6A2A72"></i><i class="st" style="right:20%;height:24%;background:#8A2C7C;animation-delay:.1s"></i><i class="st" style="right:40%;height:38%;background:#A82A7B;animation-delay:.2s"></i><i class="st" style="right:60%;height:54%;background:#C12879;animation-delay:.3s"></i><i class="st" style="right:80%;height:72%;animation-delay:.4s"></i>
+      <img src="assets/mali.webp" alt="" width="819" height="1200">
+      <i class="fl" style="left:6%;top:12%"></i><i class="fl" style="right:8%;top:34%;background:var(--mag);width:22px;height:26px;animation-delay:-2s"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+#quiz{min-height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.bar{background:var(--plum);color:#fff;padding:12px max(5vw,20px) 0;position:sticky;top:0;z-index:5}
+.bar div{max-width:760px;margin:auto}.bar p{display:flex;justify-content:space-between;font-size:16px;font-weight:700}
+.stairs{display:flex;align-items:flex-end;gap:4px;height:34px;margin-top:4px!important}
+.stairs i{flex:1;background:#6F3A76;position:relative;overflow:hidden}.stairs i::after{content:"";position:absolute;inset:0;background:var(--mag);transform:scaleX(var(--f,0));transform-origin:right;transition:transform .45s}
+#card{max-width:800px;width:100%;margin:auto;padding:30px 20px 40px;display:grid;gap:20px;align-content:center;animation:in .35s both}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}}
+#card h2{font-size:clamp(28px,5vw,42px);outline:0}#card .sub{color:var(--mute);margin-top:-10px}
+#card h3{font-size:20px;margin-bottom:-8px}
+label.f{display:grid;gap:6px;font-weight:700;color:var(--plum)}label.f small{font-weight:400;font-size:16px;color:var(--mute)}
+input,textarea{width:100%;font:400 18px/1.5 Assistant,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #8F8292;border-radius:8px;padding:11px 14px;min-height:52px}textarea{min-height:92px;resize:vertical;display:block}
+textarea.ln{min-height:52px;resize:none;overflow:hidden}
+.vf{display:grid;gap:8px}.mic{justify-self:start;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 16px;border:1.5px solid var(--magink);border-radius:10px;background:#fff;color:var(--magink);font:700 17px/1.2 Assistant,Arial,sans-serif;cursor:pointer}
+.mic svg{width:20px;height:20px;flex:none}.mic[data-s]{background:var(--mag);border-color:var(--mag);color:#fff}.mic[data-s=on] svg{animation:mic 1s ease-in-out infinite alternate}
+@keyframes mic{to{transform:scale(1.35)}}
+.mn{font-size:16px;color:var(--mute)}
+.op{display:grid;gap:10px}
+.op button{display:flex;align-items:center;gap:12px;text-align:start;min-height:54px;padding:11px 16px;border:1.5px solid #B9AEBB;border-radius:10px;background:#fff;color:var(--ink);font:600 18px/1.35 Assistant,Arial,sans-serif;cursor:pointer}
+.op button::before{content:"";width:14px;height:17px;flex:none;background:var(--silver);clip-path:polygon(100% 0,100% 100%,0 50%)}
+.op button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}.op button[aria-pressed=true]::before{background:var(--mag)}
+@media(min-width:640px){.op.two{grid-template-columns:1fr 1fr}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+.pair{display:grid;gap:16px}
+.gr{display:grid}.gr>div{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid #DCDCDD}
+.gr b{font-weight:700;line-height:1.3}.gr b small{display:block;font-weight:400;font-size:16px;color:var(--mute)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:320px}
+.sg button{min-height:46px;border:1.5px solid #B9AEBB;border-radius:8px;background:#fff;font:700 16px/1.15 Assistant,Arial,sans-serif;color:var(--ink);padding:4px;cursor:pointer}
+.sg button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}.sg button.hot[aria-pressed=true]{background:var(--mag);border-color:var(--mag)}
+@media(max-width:640px){.gr>div{grid-template-columns:1fr}.sg{width:100%}}
+.tok{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--plum);color:#fff;padding:18px;border-radius:12px;animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}.tok .tri{width:26px;height:30px;margin-top:4px}.tok b{display:block;font-size:19px}
+@keyframes drop{from{transform:translateY(-34px);opacity:0}}
+.ag{list-style:none;padding:0;display:grid;gap:12px}.ag li{display:grid;grid-template-columns:auto 1fr;gap:12px}.ag .tri{margin-top:7px}
+.ck{display:flex;gap:12px;align-items:center;font-weight:700;min-height:48px}.ck input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--mag)}
+.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #DCDCDD;padding:10px max(5vw,20px) calc(10px + env(safe-area-inset-bottom,0px))}
+.nav div{max-width:760px;margin:auto;display:flex;gap:12px}.nav #next{flex:1}.nav .o{color:var(--plum)}
+#err{color:#A3123F;font-weight:700;max-width:760px;margin:0 auto 8px}
+</style>
+<section id="quiz" hidden>
+  <div class="bar"><div><p><span id="chn"></span><span id="cnt"></span></p><div class="stairs" id="stairs" aria-hidden="true"></div></div></div>
+  <main id="card"></main>
+  <div class="nav"><p id="err" role="alert" hidden></p><div><button class="btn o" type="button" id="back">חזרה</button><button class="btn" type="button" id="next">הלאה</button></div></div>
+</section>
+
+<style>
+#res h1{color:#fff;font-size:clamp(34px,6vw,60px)}
+.b{padding:clamp(34px,5vw,64px) max(5vw,20px)}.b>div{max-width:1000px;margin:auto;display:grid;gap:22px}.b h2{font-size:clamp(27px,4.2vw,42px)}
+.b.d{background:var(--plum);color:#fff}.b.d h2,.b.d h3{color:#fff}.b.g{background:var(--fog)}
+.b .lg{height:52px;width:auto;justify-self:start}
+.quote{font-size:clamp(23px,3.4vw,34px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.lv{display:grid;gap:20px}.lv>div{display:grid;grid-template-columns:150px 1fr;gap:4px 18px;align-items:center}.lv b{font-size:20px;color:var(--plum)}.lv p{grid-column:2}
+.lv span{display:flex;gap:5px;align-items:flex-end;height:44px}.lv i{flex:1;background:#D9D3DA;position:relative}.lv i.on{background:var(--mag);transform-origin:bottom;animation:grow .6s both}
+@media(max-width:600px){.lv>div{grid-template-columns:1fr}.lv p{grid-column:1}}
+.foc{display:grid;gap:10px;list-style:none;padding:0}.foc li{background:var(--mag);color:#fff;font-weight:800;font-size:21px;line-height:1.25;padding:15px 18px;animation:sl .6s both}.foc li:nth-child(2){margin-inline-end:9%;background:#A8246E;animation-delay:.12s}.foc li:nth-child(3){margin-inline-end:18%;background:#7A1F63;animation-delay:.24s}
+@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.cols{display:grid;gap:26px 48px}@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.cols>div{display:grid;gap:12px;align-content:start}.cols h3{font-size:22px}
+.ls{padding:0;list-style:none;display:grid;gap:12px}.ls li{display:grid;grid-template-columns:auto 1fr;gap:12px;overflow-wrap:anywhere}.ls .tri{margin-top:7px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.plan{display:grid;gap:8px;list-style:none;padding:0}.plan li{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid #CFC7D0}.plan b{color:var(--magink)}.plan strong{font-size:20px;color:var(--plum);line-height:1.25}.plan p{grid-column:2;color:var(--mute)}
+@media(max-width:520px){.plan li{grid-template-columns:1fr}.plan p{grid-column:1}}
+.fg{display:grid;gap:14px}.fg div{background:#fff;padding:18px;border-radius:10px}.fg h3{font-size:20px;margin-bottom:4px}
+dl{margin:0;display:grid}dl div{padding:12px 0;border-bottom:1px solid #DCDCDD;display:grid;gap:2px}dt{color:var(--mute);font-size:16px}dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+</style>
+<main id="res" hidden></main>
+
+<script src="core.js?v=1"></script>
+<script>
+{
+// ===== הגדרות. ממלאים פעם אחת =====
+const CFG={
+  base:"https://mali-abitbul.com/maof/",
+  wa:"972532320777",
+  endpoint:"https://script.google.com/macros/s/AKfycbx5okVupKF0BOvFhr-5iuSH33smAkUVjrgVYQKGumXwoFnrQCVwDyDsBoU57rpYOKAaSA/exec",
+  office:"https://cal.com/mali.abitbul/frontal-meeting-120min",
+  zoom:""   // קישור לקביעת מפגש זום של שעתיים. ריק: מופיע טקסט שמלי תשלח קישור
+};
+const LIVE=/(^|\.)mali-abitbul\.com$/.test(location.hostname), KEY="maof_v1";
+const $=s=>document.querySelector(s);
+
+let i=0, view="intro";
+const store=(v)=>{try{v===undefined?0:v===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,JSON.stringify(v));return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const save=()=>store({A,i});
+const show=v=>{view=v;for(const x of["intro","quiz","res"])$("#"+x).hidden=x!==v;scrollTo(0,0)};
+const last=()=>S.length-1, step=d=>{do i+=d;while(i>0&&i<last()&&!on(S[i]))};
+
+// ===== תשובה בהקלטה: הדפדפן הופך דיבור לטקסט בתוך השדה. בלי תמיכה בדפדפן הכפתור לא מוצג =====
+const SR=LIVE&&(window.SpeechRecognition||window.webkitSpeechRecognition), DROID=/Android/i.test(navigator.userAgent);
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3"/></svg>';
+const ML={"":"להקליט תשובה",wait:"מאשרים את המיקרופון...",on:"מקשיבה. לסיום לוחצים כאן",end:"רגע, מסיימת לכתוב..."};
+const voice=p=>SR&&(p.t==="tx"||p.t==="in"&&!p.ac&&!p.ty&&!p.ltr);
+const micBtn=p=>`<button type="button" class="mic" data-mic="${p.k}" aria-label="${ML[""]}: ${esc(p.l||S[i].q)}">${MIC}<span>${ML[""]}</span></button>`;
+const join=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(" ");
+const grow=e=>{if(e?.classList.contains("ln")){e.style.height="auto";e.style.height=e.scrollHeight+3+"px"}};
+let rec=null;
+function micUi(s,st){s.st=st;const b=document.querySelector(`[data-mic="${s.k}"]`);if(!b)return;if(st)b.dataset.s=st;else delete b.dataset.s;b.querySelector("span").textContent=ML[st];b.setAttribute("aria-label",ML[st]+(st?"":": "+s.l))}
+// עוצר מיד ומשאיר את מה שכבר נכתב
+function cut(m){const s=rec;if(!s)return;rec=null;clearTimeout(s.t);try{s.r?.abort()}catch{}micUi(s,"");if(m)bad(m)}
+function put(s){const e=$("#f-"+s.k);let v=join(s.base,s.seg),full=v.length>s.max;
+  if(full)v=v.slice(0,s.max).replace(/\s\S*$/,"");
+  A[s.k]=v;save();if(e){e.value=v;grow(e);e.scrollTop=e.scrollHeight}
+  clearTimeout(token.t);token.t=setTimeout(()=>token(),700);
+  if(full)cut("הגעתם לאורך המרבי של התשובה. אפשר לקצר אותה, או להמשיך הלאה.")}
+function listen(s){
+  const r=s.r=new SR(),t0=Date.now();r.lang="he-IL";r.interimResults=true;r.continuous=!DROID;s.seg="";
+  r.onstart=()=>{if(rec===s&&s.st==="wait")micUi(s,"on")};
+  r.onresult=e=>{if(rec!==s||s.r!==r)return;let o="";for(const x of e.results){const t=x[0].transcript.trim();o=DROID&&t.startsWith(o)?t:join(o,t)}
+    if(o&&o!==s.seg){s.seg=o;s.heard=Date.now();put(s)}};
+  r.onerror=e=>{if(rec!==s||s.r!==r)return;const c=e.error;if(c==="no-speech"||c==="aborted")return;
+    cut(c==="not-allowed"||c==="service-not-allowed"?"אין גישה למיקרופון. אשרו אותו בהגדרות הדפדפן, או פתחו את הקישור ב-Chrome או ב-Safari. אפשר גם להקליד.":c==="audio-capture"?"לא נמצא מיקרופון במכשיר. אפשר להקליד את התשובה.":"ההקלטה לא זמינה כרגע. נסו שוב, או הקלידו את התשובה.")};
+  r.onend=()=>{if(rec!==s||s.r!==r)return;
+    if(s.st==="end")return cut();
+    s.base=join(s.base,s.seg);s.seg="";s.fast=Date.now()-t0<400?s.fast+1:0;
+    if(s.fast>3)return cut("ההקלטה לא זמינה כרגע. נסו שוב, או הקלידו את התשובה.");
+    if(Date.now()-s.heard>15000)return cut(s.any()?"":"לא שמעתי כלום. בדקו את המיקרופון ונסו שוב, או הקלידו.");
+    s.t=setTimeout(()=>{if(rec===s)try{listen(s)}catch{cut("ההקלטה נעצרה. לחצו שוב כדי להמשיך.")}},150)};
+  r.start();
+}
+function mic(k){
+  const s=rec;if(s?.k===k){if(s.st!=="on")return cut();micUi(s,"end");try{s.r.stop()}catch{}clearTimeout(s.t);s.t=setTimeout(()=>{if(rec===s)cut()},2500);return}
+  cut();bad("");const p=partOf(k),was=(A[k]||"").trim(),n=rec={k,l:p.l||S[i].q,base:was,seg:"",max:$("#f-"+k).maxLength,heard:Date.now(),fast:0,any:()=>(A[k]||"").trim()!==was};
+  micUi(n,"wait");try{listen(n)}catch{cut("ההקלטה לא זמינה בדפדפן הזה. אפשר להקליד את התשובה.")}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)cut()});
+
+function part(p){
+  const h=field(p);return voice(p)?`<div class="vf">${h}${micBtn(p)}</div>`:h;
+}
+function field(p){
+  const v=A[p.k], id="f-"+p.k, lab=p.l?`<h3>${p.l}</h3>`:"";
+  if(p.t==="html")return p.h();
+  if(p.t==="in"&&voice(p))return `<label class="f" for="${id}">${p.l}${p.h?`<small>${p.h}</small>`:p.opt?"<small>לא חובה</small>":""}<textarea class="ln" rows="1" id="${id}" data-k="${p.k}" maxlength="300" enterkeyhint="next">${esc(v)}</textarea></label>`;
+  if(p.t==="in")return `<label class="f" for="${id}">${p.l}${p.h?`<small>${p.h}</small>`:p.opt?"<small>לא חובה</small>":""}<input id="${id}" data-k="${p.k}" maxlength="220" type="${p.ty||"text"}" ${p.ac?`autocomplete="${p.ac}"`:""} ${p.ltr||p.ty?'dir="ltr" style="text-align:right"':""} value="${esc(v)}"></label>`;
+  if(p.t==="tx")return `<label class="f" for="${id}">${p.l||""}${p.h?`<small>${p.h}</small>`:p.opt?"<small>לא חובה</small>":""}<textarea id="${id}" data-k="${p.k}" maxlength="800" ${p.l?"":'aria-label="התשובה שלכם"'}>${esc(v)}</textarea></label>`;
+  if(p.t==="ck")return `<label class="ck"><input type="checkbox" id="${id}" data-k="${p.k}" ${v?"checked":""}>${p.l}</label>`;
+  if(p.t==="grid")return `<div class="gr">${p.rows.map(r=>`<div role="group" aria-label="${r[1]}"><b>${r[1]}${r[2]?`<small>${r[2]}</small>`:""}</b><div class="sg">${p.o.map(o=>`<button type="button" class="${o[0]==="hot"?"hot":""}" data-g="${p.k}" data-r="${r[0]}" data-v="${o[0]}" aria-pressed="${v?.[r[0]]===o[0]}">${o[1]}</button>`).join("")}</div></div>`).join("")}</div>`;
+  return lab+`<div class="op ${p.two?"two":""}" role="group" aria-label="${p.l||"תשובות"}">${optsOf(p).map(o=>`<button type="button" data-o="${p.k}" data-v="${o[0]}" aria-pressed="${p.t==="many"?has(p.k,o[0]):v===o[0]}">${o[1]}</button>`).join("")}</div>`;
+}
+let lastTok="";
+function token(sc){const t=S[i].tok?.()||null,b=$("#tok"),h=t?`<div class="tok">${T}<div><b>${t[0]}</b>${t[1]}</div></div>`:"";if(h!==lastTok){b.innerHTML=h;lastTok=h;if(h&&sc)b.scrollIntoView({block:"center",behavior:"smooth"})}}
+function stairs(){$("#stairs").innerHTML=CH.map((_,c)=>{const n=S.filter(s=>s.c===c&&on(s)).length,d=S.slice(0,i).filter(s=>s.c===c&&on(s)).length;return `<i style="height:${28+c*12}%;--f:${c===S[i].c?(d+.5)/n:d/n}"></i>`}).join("")}
+function draw(focus=true){
+  cut();const s=S[i];lastTok="";
+  $("#chn").textContent=CH[s.c];$("#cnt").textContent=`${S.slice(0,i).filter(on).length+1} מתוך ${S.filter(on).length}`;stairs();
+  const c=$("#card"),n=c.cloneNode(false);c.replaceWith(n);
+  n.innerHTML=`<h2 tabindex="-1">${s.q}</h2>${s.s?`<p class="sub">${s.s}</p>`:""}${s.p.map(part).join("")}${s.p.some(voice)?'<p class="mn">הדיבור הופך לטקסט בשירות של הדפדפן, כמו Google או Apple. הקול לא נשמר אצלי, ואפשר לתקן את הטקסט לפני שממשיכים.</p>':""}<div id="tok" role="status"></div>`;
+  n.querySelectorAll(".ln").forEach(grow);
+  $("#next").textContent=i===S.length-1?"סיום ושליחה למלי":"הלאה";$("#err").hidden=true;token();
+  scrollTo(0,0);if(focus)n.querySelector("h2").focus({preventScroll:true});
+}
+const bad=m=>{$("#err").textContent=m;$("#err").hidden=!m};
+function check(){
+  for(const p of S[i].p){const v=A[p.k];if(p.opt||p.t==="html")continue;
+    if(p.t==="in"||p.t==="tx"){if(!v?.trim()){$("#f-"+p.k).focus();return "חסרה כאן תשובה. גם ״לא יודעים״ זו תשובה טובה."}
+      if(p.k==="phone"&&!/^0\d{8,9}$/.test(tel()))return $("#f-phone").focus(),"מספר הטלפון לא מלא. לדוגמה: 050-1234567"}
+    if(p.t==="ck"&&!v)return "סמנו שקראתם, ונמשיך.";
+    if(p.t==="grid"){const m=p.rows.filter(r=>!v?.[r[0]]).length;if(m)return m===1?"נשארה שורה אחת בלי סימון.":`נשארו ${m} שורות בלי סימון.`;if(p.max&&!hot().length)return "סמנו לפחות נושא אחד שבוער."}
+    if(p.t==="one"&&!optsOf(p).some(o=>o[0]===v))return "בחרו תשובה כדי להמשיך.";
+    if(p.t==="many"&&!v?.length)return "בחרו לפחות תשובה אחת.";}
+}
+const tel=()=>(A.phone||"").replace(/[^\d+]/g,"").replace(/^\+?972/,"0");
+const partOf=k=>S[i].p.find(p=>p.k===k);
+
+document.addEventListener("input",e=>{const k=e.target.dataset?.k;if(!k)return;if(rec?.k===k)cut();grow(e.target);A[k]=e.target.type==="checkbox"?e.target.checked:e.target.value;save();bad("");clearTimeout(token.t);token.t=setTimeout(()=>token(),700)});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.mic)return mic(d.mic);
+  if(d.o){const p=partOf(d.o);bad("");
+    if(p.t==="many"){let v=[...(A[d.o]||[])];if(v.includes(d.v))v=v.filter(x=>x!==d.v);else if(d.v===p.none)v=[d.v];else{v=v.filter(x=>x!==p.none);if(v.length>=p.max)return bad(`אפשר לבחור עד ${p.max}. בטלו אחת כדי להחליף.`);v.push(d.v)}A[d.o]=v}
+    else{if(d.o==="track"&&A.track!==d.v)delete A.out;A[d.o]=d.v}
+    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",p.t==="many"?has(d.o,x.dataset.v):x===b));save();token(p.t==="one"||A[d.o].length>=p.max)}
+  if(d.g){const p=partOf(d.g),g=A[d.g]={...A[d.g]};bad("");
+    if(p.max&&d.v===p.max[0]&&g[d.r]!==d.v&&Object.values(g).filter(x=>x===d.v).length>=p.max[1])return bad(`כבר סימנתם ${p.max[1]} נושאים שבוערים. כדי להוסיף אחד, העבירו אחר ל״אחר כך״.`);
+    g[d.r]=d.v;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));save();token(true)}
+  if(d.demo){A=structuredClone(DEMO);d.demo==="mali"?maliView(true):result(true)}
+});
+$("#next").onclick=()=>{cut();const m=check();if(m)return bad(m);if(i<last()){step(1);save();draw()}else{A.done=Date.now();save();result()}};
+$("#back").onclick=()=>{cut();if(i){step(-1);save();draw()}else show("intro")};
+$("#go").onclick=()=>{if(A.done)return result();show("quiz");draw()};
+$("#fresh").onclick=()=>{store(null);A={};i=0;$("#fresh").hidden=true;show("quiz");draw()};
+$("#card").parentNode.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.tagName==="INPUT"||e.target.classList.contains("ln"))&&e.target.type!=="checkbox"){e.preventDefault();$("#next").click()}});
+
+const lvHtml=()=>{const L=levels();return `<div class="lv">${Object.keys(LV).map(k=>`<div><b>${LV[k][0]}</b><span role="img" aria-label="שלב ${L[k]} מתוך 4">${[1,2,3,4].map(x=>`<i class="${x<=L[k]?"on":""}" style="height:${25*x}%;animation-delay:${x*.12}s"></i>`).join("")}</span><p>${LV[k][1][L[k]-1]}</p></div>`).join("")}</div>`};
+const li=a=>`<ul class="ls">${a.map(x=>`<li>${T}<span>${x}</span></li>`).join("")}</ul>`;
+
+// ===== שליחה =====
+const fullText=()=>`שאלון מעוף: ${A.name}, ${A.biz}\nטלפון: ${A.phone}\n\n`+ALL().map(x=>`${x[0]}: ${x[1].replace(/\n/g,", ")}`).join("\n");
+async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="הועתק"}catch{b.textContent="ההעתקה נחסמה בדפדפן"}setTimeout(()=>b.textContent=o,2200)}
+const SENT={no:"נשאר רק לשלוח לי, כדי שאגיע מוכנה למפגש הראשון.",wait:"שולחת את התשובות...",ok:"התשובות הגיעו אליי. אין צורך לשלוח שוב.",bad:"השליחה לא הצליחה. לחצו על הכפתור ושלחו לי את התשובות בוואטסאפ."};
+let sending=null;
+const answers=()=>pack(clean());
+// שולח את התשובות המלאות למערכת הלידים, ומשם הן מגיעות למעופי. sent נרשם רק אחרי אישור קבלה
+function ping(){
+  if(!LIVE||!A.done||A.sent)return Promise.resolve(!!A.sent);
+  if(sending)return sending;
+  const id="maof-"+A.done,topic=`שאלון תוכנית מעוף הושלם. ${A.biz}. מסלול: ${trackName()}`.slice(0,200);
+  const body={id,name:A.name.trim(),phone:tel(),email:"",topic,mailing:false,page:"/maof/",utm_source:"שאלון מעוף"};
+  return sending=(async()=>{try{
+    body.answers=await answers();body.data=JSON.stringify(clean());
+    const r=await fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
+    if(!j.ok||!j.answers)return false;
+    if("maof-"+A.done===id){A.sent=1;save()}return true}catch{return false}finally{sending=null}})()}
+
+// ===== מה הלקוח מקבל =====
+async function result(demo){
+  show("res");const book=A.loc==="zoom"?CFG.zoom:CFG.office;
+  $("#res").innerHTML=`${demo?'<div class="demo np"><span>נתוני דוגמה.</span><button type="button" id="home">חזרה</button></div>':""}
+  <section class="b d"><div><img class="lg" src="assets/mali-logo-on-dark.png" alt="MALI Media &amp; Digital" width="520" height="292"><h1>${esc(A.name)}, זאת נקודת הפתיחה שלכם</h1><p>תמונת מצב לפי התשובות שלכם. זה לא ציון, זה המקום שממנו מתחילים לטפס.</p>
+  <div class="act np"><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}">שליחה למלי בוואטסאפ</a></div><p id="sent" role="status" class="np">${LIVE&&!demo?SENT[A.sent?"ok":"wait"]:SENT.no}</p></div></section>
+  <section class="b" id="book"><div><h2>עכשיו קובעים את 7 המפגשים</h2>${A.morning==="hard"?"<p>כתבתם שהבוקר מורכב לכם. נדבר קודם, ואחרי שנמצא פתרון נקבע את המפגשים.</p>":book?`<p>ביומן קובעים מפגש אחד בכל פעם, ולכן חוזרים על הקביעה 7 פעמים.</p>${li(["לבחור שעה 9:00 או 11:15. כל מפגש נמשך שעתיים",...(A.loc==="zoom"?["מפגש אחד בשבוע לכל היותר"]:[]),"לפחות מפגש אחד בכל חודש"+(dmy(A.until)?`, והאחרון לפני ${dmy(A.until)}`:", והאחרון לפני התאריך שבהזמנה ממעוף"),`לכתוב בקביעה את אותו שם ואת אותו טלפון: ${esc(A.name)}, ${esc(A.phone)}`])}<div class="act np"><a class="btn" href="${esc(book)}" target="_blank" rel="noopener">לקביעת מפגש ביומן</a></div>`:"<p>את הקישור לקביעת מפגשי הזום אשלח לכם בוואטסאפ, אחרי שאעבור על התשובות.</p>"}<p>את שעת הייעוץ הנוספת שומרים לשאלות שיעלו בין המפגשים.</p></div></section>
+  <section class="b"><div><h2>איפה העסק עומד היום</h2>${lvHtml()}</div></section>
+  <section class="b g"><div><h2>המסלול שלכם: ${trackName()}</h2>${isB()?`<p>${esc(A.offer)}: זה מה שנקדם קודם. את הקמפיין בונים רק אחרי שהמסר וההצעה ברורים.</p>`:`<ol class="foc">${focusOrder().map(k=>`<li>${TN[k]}</li>`).join("")}</ol>`}<p>המפגש הראשון מתחיל תמיד במיצוב, כי כל השאר נשען עליו. את הסדר המדויק נסגור יחד.</p></div></section>
+  <section class="b"><div><h2>לאן הולכים</h2><p class="quote">אחרי 7 מפגשים אדע לבד ${esc(A.able)}, ואפסיק ${esc(A.nomore)}.</p>
+  <div class="cols"><div><h3>מה יהיה לכם ביד</h3>${li((A.out||[]).map(v=>lab("out",v)).filter(Boolean))}</div><div><h3>${isB()?"שאלות שיהפכו למודעות":"תוכן שכבר יש לכם"}</h3>${li(qs().map(x=>`״${esc(x)}״`))}</div></div></div></section>
+  <section class="b d"><div><h2>מה להביא למפגש הראשון</h2>${li(["גישה פעילה לאינסטגרם, לפייסבוק ולמייל של העסק. הסיסמאות נשארות אצלכם","3 עמודים של עסקים בתחום שאתם אוהבים, ומשפט אחד למה","הודעה אמיתית של לקוח מרוצה, במילים שלו","מחשב נייד וטלפון טעונים"])}
+  <div class="act np"><button class="btn o" type="button" id="cp">העתקת התשובות שלי</button>${LIVE?'<button class="btn o" type="button" id="pr">שמירה כ-PDF</button>':""}${demo?"":'<button class="btn o" type="button" id="edit">לתקן תשובות</button>'}</div></div></section>`;
+  $("#cp").onclick=e=>copy(e.target,fullText());if($("#pr"))$("#pr").onclick=()=>print();
+  if($("#edit"))$("#edit").onclick=()=>{i=0;delete A.sent;delete A.done;save();show("quiz");draw()};if($("#home"))$("#home").onclick=boot;
+  $("#send").onclick=()=>{$("#sent").textContent="וואטסאפ נפתח עם הודעה מוכנה. נשאר ללחוץ שם על שליחה."};
+  if(LIVE&&!demo)ping().then(ok=>{const s=$("#sent"),b=$("#send");if(s)s.textContent=SENT[ok?"ok":"bad"];if(ok&&b)b.textContent="לכתוב למלי בוואטסאפ"});
+  const link=CFG.base+"#r="+await answers();
+  const a=$("#send");if(a)a.href=`https://wa.me/${CFG.wa}?text=`+encodeURIComponent(`היי מלי, סיימתי את השאלון של תוכנית מעוף.\n${A.name}, ${A.biz}\nהמסלול: ${trackName()}\n\nהתשובות המלאות:\n${link}`);
+}
+
+// ===== מה מלי מקבלת =====
+function maliView(demo){
+  show("res");const p=plan(),fl=flags();
+  $("#res").innerHTML=`${demo?'<div class="demo np"><span>תצוגה מקדימה של תיק ההכנה.</span><button type="button" id="home">חזרה</button></div>':""}
+  <section class="b d"><div><img class="lg" src="assets/mali-logo-on-dark.png" alt="MALI Media &amp; Digital" width="520" height="292"><h1>תיק הכנה: ${esc(A.name)}</h1><p>${esc(A.biz)}. ${esc(A.what)}</p><p>העסק קיים ${lab("years",A.years)}. זמן לשיווק בשבוע: ${lab("time",A.time)}.</p>
+  <div class="act np"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/972${esc(tel().replace(/\D/g,"").slice(1))}">וואטסאפ ללקוח</a><button class="btn o" type="button" id="cp">העתקת כל התשובות</button>${LIVE?'<button class="btn o" type="button" id="pr">שמירה כ-PDF</button>':""}</div></div></section>
+  <section class="b"><div class="cols"><div><h2>נקודת המוצא</h2>${lvHtml()}</div><div><h2>במילים שלהם</h2><p class="quote">אנחנו עוזרים ל${esc(A.who)}, כדי שהם ${esc(A.change)}</p><p><b>היעד:</b> לדעת לבד ${esc(A.able)}, ולהפסיק ${esc(A.nomore)}.</p></div></div></section>
+  <section class="b g"><div><h2>${fl.length?"על מה לשים לב":"אין נורות אדומות"}</h2><div class="fg">${fl.map(x=>`<div><h3>${esc(x[0])}</h3>${esc(x[1])}</div>`).join("")||"<p>התשובות עקביות. אפשר להתקדם לפי המוקדים שבחרו.</p>"}</div></div></section>
+  <section class="b"><div><h2>הצעה לסדר 7 המפגשים</h2><ol class="plan">${p.list.map((x,n)=>`<li><b>מפגש ${n+1}</b><strong>${x[0]}</strong><p>${x[1]}.</p></li>`).join("")}</ol>${p.over.length?`<p>לא נכנס בשבעה מפגשים כנושא נפרד: ${p.over.map(k=>TN[k]).join(", ")}. כדאי לשלב או לדחות.</p>`:""}</div></section>
+  <section class="b g"><div><h2>שאלות לפתוח איתן את מפגש 1</h2>${li(openers().map(esc))}</div></section>
+  <section class="b"><div><h2>כל התשובות</h2><dl>${ALL().map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl></div></section>`;
+  $("#cp").onclick=e=>copy(e.target,fullText());if($("#pr"))$("#pr").onclick=()=>print();if($("#home"))$("#home").onclick=boot;
+}
+
+async function boot(){
+  const r=/^#r=([zp][\w-]+)$/.exec(location.hash);
+  if(r){try{A=await unpack(r[1]);return maliView()}catch{show("res");$("#res").innerHTML='<section class="b d"><div><h1>הקישור לא נפתח</h1><p>כנראה שהוא נחתך בדרך. בקשו מהלקוח לשלוח שוב, או להעתיק את התשובות מכפתור ״העתקת התשובות שלי״.</p></div></section>'}return}
+  const s=store();A=s?.A||{};i=Math.min(s?.i||0,last());$("#demo").hidden=LIVE;$("#canrec").hidden=!SR;
+  if(A.done){$("#go").firstChild.textContent="לתמונת המצב שלי ";}
+  else if(i)$("#go").firstChild.textContent="ממשיכים מאיפה שעצרתם ";
+  $("#fresh").hidden=!(i||A.done);show("intro");
+}
+addEventListener("hashchange",boot);boot();
+}
+</script></body></html>
