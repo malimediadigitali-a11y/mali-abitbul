@@ -336,7 +336,7 @@ const fullText=()=>`שאלון Level Up: ${A.name}, ${A.biz}\nטלפון: ${A.ph
 async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="הועתק"}catch{b.textContent="ההעתקה נחסמה בדפדפן"}setTimeout(()=>b.textContent=o,2200)}
 const SENT={no:"נשאר רק לשלוח לי, כדי שאגיע מוכנה למפגש הראשון.",wait:"שולחת את התשובות...",ok:"התשובות הגיעו אליי. אין צורך לשלוח שוב.",bad:"השליחה לא הצליחה. לחצו על הכפתור ושלחו לי את התשובות בוואטסאפ."};
 let sending=null;
-const answers=()=>{const {sent,done,agree,...o}=A;return pack(o)};
+const clean=()=>{const {sent,done,agree,...o}=A;return o}, answers=()=>pack(clean());
 // שולח את התשובות המלאות למערכת הלידים, ומשם הן מגיעות ללבל. sent נרשם רק אחרי אישור קבלה
 function ping(){
   if(!LIVE||!A.done||A.sent)return Promise.resolve(!!A.sent);
@@ -344,7 +344,7 @@ function ping(){
   const id="levelup-"+A.done,topic=`שאלון תוכנית Level Up הושלם. ${A.biz}. בוער: ${focusOrder().map(k=>TN[k]).join(", ")}`.slice(0,200);
   const body={id,name:A.name.trim(),phone:tel(),email:"",topic,mailing:false,page:"/level-up/",utm_source:"שאלון Level Up"};
   return sending=(async()=>{try{
-    body.answers=await answers();
+    body.answers=await answers();body.data=JSON.stringify(clean());
     const r=await fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
     if(!j.ok||!j.answers)return false;
     if("levelup-"+A.done===id){A.sent=1;save()}return true}catch{return false}finally{sending=null}})()}
