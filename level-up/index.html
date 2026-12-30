@@ -48,7 +48,7 @@ img{display:block;max-width:100%}[hidden]{display:none!important}a{color:var(--m
       <p>היי, אני מלי. השאלון הזה הוא המפגש שלפני המפגש הראשון שלנו בתוכנית Level&nbsp;Up. כמה שהתשובות כנות יותר, ככה נתחיל לעבוד מהר יותר.</p>
       <button class="btn" type="button" id="go">מתחילים <i class="tri" style="background:#fff"></i></button>
       <button class="btn o" type="button" id="fresh" hidden>להתחיל מחדש</button>
-      <p class="sm">10 עד 12 דקות. אין תשובות נכונות. <span id="canrec" hidden>בשאלות הפתוחות אפשר לענות גם בהקלטה. </span>התשובות נשמרות במכשיר שלכם, ונשלחות אליי רק כשתלחצו על שליחה. <a style="color:#fff" href="https://mali-abitbul.com/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
+      <p class="sm">10 עד 12 דקות. אין תשובות נכונות. <span id="canrec" hidden>בשאלות הפתוחות אפשר לענות גם בהקלטה. </span>התשובות נשמרות במכשיר שלכם, ונשלחות אליי רק כשתסיימו ותלחצו על שליחה. <a style="color:#fff" href="https://mali-abitbul.com/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
     </div>
     <div class="pic" aria-hidden="true">
       <i class="st" style="right:0;height:12%;background:#6A2A72"></i><i class="st" style="right:20%;height:24%;background:#8A2C7C;animation-delay:.1s"></i><i class="st" style="right:40%;height:38%;background:#A82A7B;animation-delay:.2s"></i><i class="st" style="right:60%;height:54%;background:#C12879;animation-delay:.3s"></i><i class="st" style="right:80%;height:72%;animation-delay:.4s"></i>
@@ -245,7 +245,7 @@ function draw(focus=true){
   const c=$("#card"),n=c.cloneNode(false);c.replaceWith(n);
   n.innerHTML=`<h2 tabindex="-1">${s.q}</h2>${s.s?`<p class="sub">${s.s}</p>`:""}${s.p.map(part).join("")}${s.p.some(voice)?'<p class="mn">הדיבור הופך לטקסט בשירות של הדפדפן, כמו Google או Apple. הקול לא נשמר אצלי, ואפשר לתקן את הטקסט לפני שממשיכים.</p>':""}<div id="tok" role="status"></div>`;
   n.querySelectorAll(".ln").forEach(grow);
-  $("#next").textContent=i===S.length-1?"לתמונת המצב שלי":"הלאה";$("#err").hidden=true;token();
+  $("#next").textContent=i===S.length-1?"סיום ושליחה למלי":"הלאה";$("#err").hidden=true;token();
   scrollTo(0,0);if(focus)n.querySelector("h2").focus({preventScroll:true});
 }
 const bad=m=>{$("#err").textContent=m;$("#err").hidden=!m};
@@ -334,16 +334,27 @@ const pack=async o=>{const u=new TextEncoder().encode(JSON.stringify(o));try{ret
 const unpack=async s=>{let u=un64(s.slice(1));if(s[0]==="z")u=await pipe(u,new DecompressionStream("deflate-raw"));const o=JSON.parse(new TextDecoder().decode(u));if(!o||!o.name||!o.focus)throw 0;return o};
 const fullText=()=>`שאלון Level Up: ${A.name}, ${A.biz}\nטלפון: ${A.phone}\n\n`+ALL().map(x=>`${x[0]}: ${x[1].replace(/\n/g,", ")}`).join("\n");
 async function copy(b,t){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent="הועתק"}catch{b.textContent="ההעתקה נחסמה בדפדפן"}setTimeout(()=>b.textContent=o,2200)}
-function ping(){ if(!LIVE||A.sent)return; A.sent=1;save();
-  const topic=`שאלון תוכנית Level Up הושלם. ${A.biz}. בוער: ${focusOrder().map(k=>TN[k]).join(", ")}`.slice(0,200);
-  fetch(CFG.endpoint,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({id:"levelup-"+A.done,name:A.name.trim(),phone:tel(),email:"",topic,mailing:false,page:"/level-up/",utm_source:"שאלון Level Up"})}).catch(()=>{})}
+const SENT={no:"נשאר רק לשלוח לי, כדי שאגיע מוכנה למפגש הראשון.",wait:"שולחת את התשובות...",ok:"התשובות הגיעו אליי. אין צורך לשלוח שוב.",bad:"השליחה לא הצליחה. לחצו על הכפתור ושלחו לי את התשובות בוואטסאפ."};
+let sending=null;
+const answers=()=>{const {sent,done,agree,...o}=A;return pack(o)};
+// שולח את התשובות המלאות למערכת הלידים, ומשם הן מגיעות ללבל. sent נרשם רק אחרי אישור קבלה
+function ping(){
+  if(!LIVE||!A.done||A.sent)return Promise.resolve(!!A.sent);
+  if(sending)return sending;
+  const id="levelup-"+A.done,topic=`שאלון תוכנית Level Up הושלם. ${A.biz}. בוער: ${focusOrder().map(k=>TN[k]).join(", ")}`.slice(0,200);
+  const body={id,name:A.name.trim(),phone:tel(),email:"",topic,mailing:false,page:"/level-up/",utm_source:"שאלון Level Up"};
+  return sending=(async()=>{try{
+    body.answers=await answers();
+    const r=await fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}),j=await r.json();
+    if(!j.ok||!j.answers)return false;
+    if("levelup-"+A.done===id){A.sent=1;save()}return true}catch{return false}finally{sending=null}})()}
 
 // ===== מה הלקוח מקבל =====
 async function result(demo){
   show("res");const f=focusOrder(),later=TOPICS.filter(t=>A.focus?.[t[0]]==="later").map(t=>t[1]),q=qs();
   $("#res").innerHTML=`${demo?'<div class="demo np"><span>נתוני דוגמה.</span><button type="button" id="home">חזרה</button></div>':""}
   <section class="b d"><div><img class="lg" src="assets/mali-logo-on-dark.png" alt="MALI Media &amp; Digital" width="520" height="292"><h1>${esc(A.name)}, זאת נקודת הפתיחה שלכם</h1><p>תמונת מצב לפי התשובות שלכם. זה לא ציון, זה המקום שממנו מתחילים לטפס.</p>
-  <div class="act np"><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}">שליחה למלי בוואטסאפ</a></div><p id="sent" role="status" class="np">נשאר רק לשלוח לי, כדי שאגיע מוכנה למפגש הראשון.</p></div></section>
+  <div class="act np"><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}">שליחה למלי בוואטסאפ</a></div><p id="sent" role="status" class="np">${LIVE&&!demo?SENT[A.sent?"ok":"wait"]:SENT.no}</p></div></section>
   <section class="b"><div><h2>איפה העסק עומד היום</h2>${lvHtml()}</div></section>
   <section class="b g"><div><h2>במה נתמקד קודם</h2><ol class="foc">${f.map(k=>`<li>${TN[k]}</li>`).join("")}</ol><p>המפגש הראשון מתחיל תמיד במיצוב ובאסטרטגיה, כי כל השאר נשען עליהם. את הסדר המדויק נסגור יחד.${later.length?` מחכים בתור: ${later.join(", ")}.`:""}</p></div></section>
   <section class="b"><div><h2>לאן הולכים</h2><p class="quote">אחרי 5 מפגשים אדע לבד ${esc(A.able)}, ואפסיק ${esc(A.nomore)}.</p>
@@ -353,8 +364,9 @@ async function result(demo){
   <div class="act np">${CFG.calendar?`<a class="btn" href="${esc(CFG.calendar)}" target="_blank" rel="noopener">לקביעת מפגש ביומן</a>`:""}<button class="btn o" type="button" id="cp">העתקת התשובות שלי</button>${LIVE?'<button class="btn o" type="button" id="pr">שמירה כ-PDF</button>':""}${demo?"":'<button class="btn o" type="button" id="edit">לתקן תשובות</button>'}${LIVE||demo?"":'<button class="btn o" type="button" id="mv">תצוגה מקדימה: מה מלי מקבלת</button>'}</div></div></section>`;
   $("#cp").onclick=e=>copy(e.target,fullText());if($("#pr"))$("#pr").onclick=()=>print();
   if($("#edit"))$("#edit").onclick=()=>{i=0;delete A.sent;delete A.done;save();show("quiz");draw()};if($("#mv"))$("#mv").onclick=()=>maliView(true);if($("#home"))$("#home").onclick=boot;
-  $("#send").onclick=()=>{if(!demo)ping();$("#sent").textContent="וואטסאפ נפתח עם הודעה מוכנה. נשאר ללחוץ שם על שליחה."};
-  const {sent,done,agree,...o}=A,link=CFG.base+"#r="+await pack(o);
+  $("#send").onclick=()=>{$("#sent").textContent="וואטסאפ נפתח עם הודעה מוכנה. נשאר ללחוץ שם על שליחה."};
+  if(LIVE&&!demo)ping().then(ok=>{const s=$("#sent"),b=$("#send");if(s)s.textContent=SENT[ok?"ok":"bad"];if(ok&&b)b.textContent="לכתוב למלי בוואטסאפ"});
+  const link=CFG.base+"#r="+await answers();
   const a=$("#send");if(a)a.href=`https://wa.me/${CFG.wa}?text=`+encodeURIComponent(`היי מלי, סיימתי את השאלון של תוכנית Level Up.\n${A.name}, ${A.biz}\nבוער לי: ${f.map(k=>TN[k]).join(", ")}\n\nהתשובות המלאות:\n${link}`);
 }
 
